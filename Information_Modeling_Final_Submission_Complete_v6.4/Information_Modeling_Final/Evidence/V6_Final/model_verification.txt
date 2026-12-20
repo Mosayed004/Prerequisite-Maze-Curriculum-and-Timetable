@@ -1,0 +1,10 @@
+DBML comparison passed: 24 tables, 116 columns including types/nullability/defaults, 24 PKs, 21 alternate keys, 11 secondary indexes, 34 checks and 31 FKs with actions.
+31 paired sentences and 31 links in each ERD; two optional one-ends match nullable FKs.
+Documentation/Solution_Document.pdf 8 pages
+Documentation/Relational_Model.pdf 5 pages
+Documentation/Normalization.pdf 4 pages
+Submission_Guide.pdf 1 pages
+Diagrams/Conceptual_ERD.pdf 1 pages
+Diagrams/Physical_ERD.pdf 1 pages
+Documentation/Problems_Faced.pdf 2 pages
+76 V5 files match their archived bytes.

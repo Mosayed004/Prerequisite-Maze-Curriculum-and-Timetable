@@ -1,0 +1,17 @@
+Q1 PASS: 8 independent student IDs: [3, 5, 6, 7, 8, 9, 10, 14]
+Q2 PASS: CS210 10; CS310 9 (full current only); Engineering Electives 2
+Q3,Q4,Q5,Q9 PASS: clean seed contains zero conflicts/violations
+Q6 PASS: 22 exact capacities, occupied counts, remaining seats and registration labels
+Q7 PASS: 16 complete degree-progress records
+Q8 PASS: 32 student-section pairs; exactly 5 eligible; rejection reasons present
+Q10 PASS: 16 categories including 14 zero-credit students
+Q11 PASS: 12 already blocked, 4 uncertain in default CS302 report
+Q3 positive PASS: one true overlap; adjacent, other term and cancelled controls excluded
+Q4 positive PASS: cancelled and cross-term observations excluded
+Q5,Q9 positive PASS: diagnostic overlap and missing CS201 returned
+Q11 end-to-end PASS (CS101, same dates and report statement):
+  (30, 'P5Eligible', datetime.date(2026, 12, 12), datetime.date(2027, 6, 15), 'eligible', 'eligible', 'already eligible')
+  (31, 'P5Candidate', datetime.date(2026, 12, 12), datetime.date(2027, 6, 15), 'feasible', 'blocked', 'newly blocked')
+F15 audit PASS: repeated, insert/delete/update events reconstruct fields; empty snapshot and unauthorized view access rejected
+Sample counts, all base tables: {'academic_exception': 5, 'academic_program': 3, 'academic_term': 9, 'academic_user': 6, 'audit_log': 75, 'classroom': 6, 'course': 20, 'course_corequisite': 2, 'course_equivalency': 4, 'course_offering_availability': 6, 'course_prerequisite': 18, 'course_section': 39, 'course_version': 21, 'curriculum_requirement': 40, 'curriculum_version': 4, 'elective_category_course': 6, 'instructor': 8, 'prerequisite_alternative': 4, 'prerequisite_alternative_group': 2, 'program_elective_category': 4, 'registration': 70, 'section_instructor_assignment': 25, 'section_meeting': 28, 'student': 20}
+PASS: all 11 reports, controlled positive detector cases, Q11 scenario, audit normal form regression, main-table sample density.

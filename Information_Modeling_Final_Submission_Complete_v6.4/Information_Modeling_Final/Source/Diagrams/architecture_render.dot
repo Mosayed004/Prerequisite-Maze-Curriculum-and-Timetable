@@ -1,0 +1,52 @@
+digraph Architecture {
+ graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.36, ranksep=0.60, splines=polyline, fontname="Arial", labelloc=t, label="V6 proposed architecture | Five business services", fontsize=19];
+ node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#435c70", fillcolor="#f7f9fc", margin="0.14,0.10"];
+ edge [fontname="Arial", fontsize=11, color="#1d5790", fontcolor="#1d5790", penwidth=1.4, arrowsize=0.64];
+ web [label="Student web"]; mobile [label="Student mobile"]; admin [label="Staff admin"];
+ idp [label="Identity provider\nOIDC / JWKS",fillcolor="#e6edf8"];
+ gw [label="API gateway\nAuth, authorization, routing\nIdempotency-Key pass-through",fillcolor="#fff0cd"];
+ cache [shape=cylinder,label="Rules cache\nimmutable editions",fillcolor="#edf3f6"];
+ mail [label="Email / SMS",fillcolor="#e6edf8"];
+ scs [label="SCS\nStudent and curriculum",fillcolor="#cfe8ff"];
+ ccs [label="CCS\nCourse catalog",fillcolor="#d9f2d0"];
+ sch [label="SCH\nScheduling",fillcolor="#fff0c2"];
+ reg [label="REG\nRegistration and records",fillcolor="#ffd9d9"];
+ gov [label="GOV\nGovernance",fillcolor="#e6dcf5"];
+ scsdb [shape=cylinder,label="SCS DB\n6 domain tables",fillcolor="#cfe8ff"];
+ ccsdb [shape=cylinder,label="CCS DB\n7 domain tables",fillcolor="#d9f2d0"];
+ schdb [shape=cylinder,label="SCH DB\n7 domain tables + outbox",fillcolor="#fff0c2"];
+ regdb [shape=cylinder,label="REG DB\n1 domain table + controls,\ncoordination, requests, outbox",fillcolor="#ffd9d9"];
+ govdb [shape=cylinder,label="GOV DB\n3 domain tables + event IDs",fillcolor="#e6dcf5"];
+ bus [shape=component,label="Message broker\nRabbitMQ",fillcolor="#fcebdc"];
+ {rank=same;web;mobile;admin;idp}
+ {rank=same;scs;ccs;sch;reg;gov}
+ {rank=same;scsdb;ccsdb;schdb;regdb;govdb}
+ web -> gw [label="H"];
+ mobile -> gw [label="H"];
+ admin -> gw [label="H"];
+ gw -> idp [label="I"];
+ gw -> scs [label="G1"];
+ gw -> ccs [label="G2"];
+ gw -> sch [label="G3"];
+ gw -> reg [label="G4"];
+ gw -> gov [label="G5"];
+ scs -> ccs [label="V", constraint=false];
+ sch -> ccs [label="V", constraint=false];
+ reg -> scs [label="Q1",constraint=false];
+ reg -> ccs [label="Q2",constraint=false];
+ reg -> gov [label="Q3",constraint=false];
+ sch -> reg [label="P",constraint=false];
+ reg -> sch [label="Q4",constraint=false];
+ reg -> cache [label="C",constraint=false];
+ gov -> scs [label="N1",constraint=false];
+ gov -> mail [label="N2",constraint=false];
+ scs -> scsdb [label="SQL"];
+ ccs -> ccsdb [label="SQL"];
+ sch -> schdb [label="SQL"];
+ reg -> regdb [label="SQL"];
+ gov -> govdb [label="SQL"];
+ sch -> bus [style=dashed,color="#ba6015",fontcolor="#945014",label="E1",minlen=2];
+ reg -> bus [style=dashed,color="#ba6015",fontcolor="#945014",label="E2",minlen=2];
+ bus -> reg [style=dashed,color="#ba6015",fontcolor="#945014",label="E1",constraint=false];
+ bus -> gov [style=dashed,color="#ba6015",fontcolor="#945014",label="E2",constraint=false];
+}

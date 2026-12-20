@@ -1,0 +1,64 @@
+# Raw per-test rows (seq|id|purpose|result|expected|actual|detail): ORIGINAL harness (earlier version of the script, 63 tests) in a session that cannot SET ROLE. PostgreSQL 16.16 sandbox, run B of Evidence/Role_Test_Report.md
+1|R01|Six job-function roles exist and cannot log in|PASS|6|6
+2|R02|PUBLIC has no privileges on any table|PASS|0|0
+3|R03|RLS enabled on registration|PASS|true|true
+4|R10|report: may read non-personal student columns|FAIL|20|ERR 42501
+5|R11|report: may NOT read student e-mail|PASS|ERR 42501|ERR 42501
+6|R12|report: may NOT read audit_log|PASS|ERR 42501|ERR 42501
+7|R13|report: may NOT write|PASS|ERR 42501|ERR 42501
+8|R14|report: may read registrations through RLS staff policy|FAIL|73|ERR 42501
+9|R20|instructor (i3, assigned to sections 12,17,21,23): sees registrations of own sections only (none exist yet for 23)|FAIL|12,17,21|ERR 42501
+10|R21|instructor with no app.user_email sees nothing|FAIL|0|ERR 42501
+11|R22|instructor may grade own section (student 4, section 17)|FAIL|rows=1|ERR 42501
+12|R23|instructor may NOT grade a section that is not theirs (RLS hides row)|FAIL|rows=0|ERR 42501
+13|R24|instructor may NOT change registration student/section columns|PASS|ERR 42501|ERR 42501
+14|R25|instructor may NOT read student e-mail|PASS|ERR 42501|ERR 42501
+15|R26|instructor may NOT create exceptions|PASS|ERR 42501|ERR 42501
+16|R30|advisor may request an exception (status defaults to Pending)|FAIL|rows=1|ERR 42501
+17|R31|advisor may NOT insert an already-Approved exception|PASS|ERR 42501|ERR 42501
+18|R32|advisor may NOT update/approve exceptions|PASS|ERR 42501|ERR 42501
+19|R33|advisor may NOT register students|PASS|ERR 42501|ERR 42501
+20|R34|advisor sees user name/role but not account e-mail|PASS|ERR 42501|ERR 42501
+21|R40|registrar registers an eligible student through fn_register|FAIL|REGISTERED|ERR 42501
+22|R41|registrar request still obeys business rules (missing prerequisite)|FAIL|PREREQ_MISSING|ERR 42501
+23|R42|registrar may NOT delete registrations (history preserved)|PASS|ERR 42501|ERR 42501
+24|R43|registrar may NOT read audit_log|PASS|ERR 42501|ERR 42501
+25|R44|registrar may NOT edit catalog rules|PASS|ERR 42501|ERR 42501
+26|R45|registrar may decide an exception (approver id must still be an eligible user)|FAIL|rows=1|ERR 42501
+27|R46|registrar naming an instructor-role user as approver is still blocked by trigger|FAIL|ERR P0001|ERR 42501
+28|R47|registrar may NOT rewrite student_id on an existing registration|PASS|ERR 42501|ERR 42501
+29|R48|registrar may NOT rewrite section_id on an existing registration|PASS|ERR 42501|ERR 42501
+30|R50|coordinator may add a course|FAIL|rows=1|ERR 42501
+31|R51|coordinator may NOT delete students|PASS|ERR 42501|ERR 42501
+32|R52|coordinator may NOT write registrations|PASS|ERR 42501|ERR 42501
+33|R53|coordinator may approve an exception|FAIL|rows=1|ERR 42501
+34|R60|admin may read the audit trail|FAIL|true|ERR 42501
+35|R64|audit_log is append-only even for admin (no UPDATE)|PASS|ERR 42501|ERR 42501
+36|R65|audit_log is append-only even for admin (no DELETE)|PASS|ERR 42501|ERR 42501
+37|R61|trigger-written audit row survives a low-privilege caller (definer trigger)|FAIL|true|false
+38|R62|PUBLIC cannot execute fn_register|PASS|false|false
+39|R63|All trigger functions except the instructor guard are SECURITY DEFINER with pinned search_path|PASS|0|0
+40|R63b|The instructor guard is the one deliberate SECURITY INVOKER trigger function (it needs the caller identity) and has a pinned search_path|PASS|false,true|false,true
+41|R70|registrar can NOT change the student of a registration (privilege)|PASS|BLOCKED 42501|BLOCKED 42501
+42|R71|registrar can NOT change the section of an active registration (privilege)|PASS|BLOCKED 42501|BLOCKED 42501
+43|R72|registrar can NOT rewrite a Completed transcript row (privilege)|PASS|BLOCKED 42501|BLOCKED 42501
+44|R73|admin (broad grants): changing the student is stopped by the trigger|FAIL|BLOCKED P0001 REGISTRATION_IDENTITY_IMMUTABLE|BLOCKED 42501
+45|R74|admin: moving an Enrolled registration into a FULL section is rejected|FAIL|BLOCKED P0001 SECTION_FULL|BLOCKED 42501
+46|R75|admin: moving it to a section with unmet prerequisites is rejected|FAIL|BLOCKED P0001 PREREQ_MISSING|BLOCKED 42501
+47|R76|admin: moving it so that it creates a timetable conflict is rejected|FAIL|BLOCKED P0001 TIMETABLE_CONFLICT|BLOCKED 42501
+48|R77|owner/superuser session: a Completed row cannot be moved to another section|FAIL|BLOCKED P0001 REGISTRATION_IDENTITY_IMMUTABLE|BLOCKED 42501
+49|R78|owner/superuser session: a Completed row cannot be given to another student|FAIL|BLOCKED P0001 REGISTRATION_IDENTITY_IMMUTABLE|BLOCKED 42501
+50|R79|a Dropped row keeps its section (cannot be moved)|FAIL|BLOCKED P0001 REGISTRATION_IDENTITY_IMMUTABLE|BLOCKED 42501
+51|R80|a legitimate, eligible, conflict-free section move (admin) is revalidated and allowed|FAIL|ALLOWED|BLOCKED 42501
+52|R81|registrar legitimate work still allowed: grade one registration, drop another|FAIL|ALLOWED|BLOCKED 42501
+53|R82|registrar transfer = drop + fn_register of the other section still works|FAIL|ALLOWED|BLOCKED 42501
+54|R83|registrar can NOT insert a registration directly (e.g. a Completed grade row); only fn_register creates them|PASS|BLOCKED 42501|BLOCKED 42501
+55|R84|registrar can NOT change a student's program|PASS|ERR 42501|ERR 42501
+56|R85|registrar can still update a student's academic status|FAIL|rows=1|ERR 42501
+57|R86|registrar can NOT re-point a curriculum assignment (only end it)|PASS|ERR 42501|ERR 42501
+58|R87|registrar can still end a curriculum assignment period|FAIL|rows=1|ERR 42501
+59|R88|instructor may NOT withdraw a student (only Enrolled -> Completed with a grade)|FAIL|ERR P0001|ERR 42501
+60|R89|instructor may NOT drop a student|FAIL|ERR P0001|ERR 42501
+61|R90|instructor may NOT complete without a grade|FAIL|ERR 23514|ERR 42501
+62|R91|admin may NOT delete a Completed (history) registration|FAIL|ERR P0001|ERR 42501
+63|R92|registrar may still grade and withdraw (official outcomes): Enrolled -> Withdrawn|FAIL|rows=1|ERR 42501

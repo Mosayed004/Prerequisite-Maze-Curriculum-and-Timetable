@@ -1,0 +1,114 @@
+{
+  "services": {
+    "SCS": {
+      "name": "Student & Curriculum Service",
+      "color": "#cfe8ff",
+      "responsibility": "Maintains students, programs and curriculum editions and preserves each student's original admission edition.",
+      "operations": [
+        "admitStudent",
+        "changeStudentStatus",
+        "createCurriculumEdition",
+        "defineRequirements",
+        "defineElectivePool",
+        "getStudentAndAdmissionEdition",
+        "listActiveAdmittedStudents"
+      ],
+      "tables": [
+        "academic_program",
+        "student",
+        "curriculum_version",
+        "curriculum_requirement",
+        "program_elective_category",
+        "elective_category_course"
+      ]
+    },
+    "CCS": {
+      "name": "Course Catalog Service",
+      "color": "#d9f2d0",
+      "responsibility": "Maintains course editions and their prerequisite, co-requisite and approved directional equivalency rules.",
+      "operations": [
+        "createCourseVersion",
+        "definePrerequisite",
+        "defineAlternativeGroup",
+        "defineCorequisite",
+        "approveEquivalency",
+        "getVersionAndRules",
+        "getEffectiveEquivalencies"
+      ],
+      "tables": [
+        "course",
+        "course_version",
+        "course_prerequisite",
+        "course_corequisite",
+        "prerequisite_alternative_group",
+        "prerequisite_alternative",
+        "course_equivalency"
+      ]
+    },
+    "SCH": {
+      "name": "Scheduling Service",
+      "color": "#fff0c2",
+      "responsibility": "Owns terms, offering definitions, rooms, meetings and teaching assignments, and coordinates published scheduling changes with Registration.",
+      "operations": [
+        "defineTermWindow",
+        "createDraftSection",
+        "scheduleMeeting",
+        "assignInstructor",
+        "publishSection",
+        "requestCapacityChange",
+        "cancelSection",
+        "setOfferingAvailability",
+        "getSectionSchedule",
+        "findRoomConflicts"
+      ],
+      "tables": [
+        "academic_term",
+        "course_section",
+        "instructor",
+        "section_instructor_assignment",
+        "classroom",
+        "section_meeting",
+        "course_offering_availability"
+      ]
+    },
+    "REG": {
+      "name": "Registration & Academic Record Service",
+      "color": "#ffd9d9",
+      "responsibility": "Owns registration outcomes and authoritative effective seat controls, and enforces the enrolment rules using the student's academic record.",
+      "operations": [
+        "registerBundle",
+        "waitlist",
+        "promoteWaitlist",
+        "transferRegistration",
+        "withdrawBundle",
+        "recordGrade",
+        "getTranscript",
+        "listPrerequisiteBlockers",
+        "pauseSectionControl",
+        "applySectionControl",
+        "completeCancellation"
+      ],
+      "tables": [
+        "registration"
+      ]
+    },
+    "GOV": {
+      "name": "Governance Service",
+      "color": "#e6dcf5",
+      "responsibility": "Maintains academic accounts, decides waiver requests and records registration and exception changes for accountable academic administration.",
+      "operations": [
+        "requestException",
+        "decideException",
+        "getEffectiveWaivers",
+        "recordAudit",
+        "queryAudit",
+        "sendNotification"
+      ],
+      "tables": [
+        "academic_user",
+        "academic_exception",
+        "audit_log"
+      ]
+    }
+  }
+}

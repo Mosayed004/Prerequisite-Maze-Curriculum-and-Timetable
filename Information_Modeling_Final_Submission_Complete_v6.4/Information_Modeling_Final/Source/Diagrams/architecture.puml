@@ -1,0 +1,58 @@
+@startuml architecture
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam componentStyle rectangle
+skinparam ArrowFontSize 10
+title V6 proposed architecture | Five business services
+rectangle "Student web" as web
+rectangle "Student mobile" as mobile
+rectangle "Staff admin" as admin
+cloud "Identity provider\nOIDC / JWKS" as idp
+rectangle "API gateway\nAuth, authorization, routing\nIdempotency-Key pass-through" as gw
+database "Rules cache\nimmutable editions" as cache
+cloud "Email / SMS" as mail
+component "SCS\nStudent and curriculum" as scs
+component "CCS\nCourse catalog" as ccs
+component "SCH\nScheduling" as sch
+component "REG\nRegistration and records" as reg
+component "GOV\nGovernance" as gov
+database "SCS DB\n6 domain tables" as scsdb
+database "CCS DB\n7 domain tables" as ccsdb
+database "SCH DB\n7 domain tables + outbox" as schdb
+database "REG DB\n1 domain table + controls,\ncoordination, requests, outbox" as regdb
+database "GOV DB\n3 domain tables + event IDs" as govdb
+queue "Message broker\nRabbitMQ" as bus
+web -[#1d5790]-> gw : H HTTPS / JWT
+mobile -[#1d5790]-> gw : H HTTPS / JWT
+admin -[#1d5790]-> gw : H HTTPS / JWT
+gw -[#1d5790]-> idp : I OIDC / keys
+gw -[#1d5790]-> scs : G1 students / plans
+gw -[#1d5790]-> ccs : G2 courses / rules
+gw -[#1d5790]-> sch : G3 schedule
+gw -[#1d5790]-> reg : G4 register / results
+gw -[#1d5790]-> gov : G5 waivers / audit
+scs -[#1d5790]-> ccs : V version validation
+sch -[#1d5790]-> ccs : V version validation
+reg -[#1d5790]-> scs : Q1 students / status
+reg -[#1d5790]-> ccs : Q2 rules / equivalents
+reg -[#1d5790]-> gov : Q3 waivers
+sch -[#1d5790]-> reg : P pause / apply / cancel
+reg -[#1d5790]-> sch : Q4 schedule / assigned instructor
+reg -[#1d5790]-> cache : C version rules
+gov -[#1d5790]-> scs : N1 student contact
+gov -[#1d5790]-> mail : N2 notify
+scs -[#1d5790]-> scsdb : SQL
+ccs -[#1d5790]-> ccsdb : SQL
+sch -[#1d5790]-> schdb : SQL
+reg -[#1d5790]-> regdb : SQL
+gov -[#1d5790]-> govdb : SQL
+sch -[#ba6015,dashed]-> bus : E1 SectionControlChanged
+reg -[#ba6015,dashed]-> bus : E2 RegistrationChanged
+bus -[#ba6015,dashed]-> reg : E1 SectionControlChanged
+bus -[#ba6015,dashed]-> gov : E2 RegistrationChanged
+legend bottom
+Solid blue: synchronous calls and local datastore/cache access (response implicit).
+Dashed orange: asynchronous messages, published by the service outbox relay.
+Payment, maps and file storage: no corresponding workflow in the current model.
+endlegend
+@enduml

@@ -1,0 +1,54 @@
+@startuml sequence_register
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ParticipantPadding 5
+skinparam maxMessageSize 240
+skinparam SequenceMessageAlign center
+actor Student as S
+participant "API gateway" as GW
+participant "REG" as R
+database "REG database" as D
+participant "SCS" as C
+participant "CCS" as K
+participant "GOV" as V
+queue Broker as B
+S -> GW : Register(sectionIds), JWT, key K
+GW -> GW : Authenticate; check own student ID
+alt Invalid identity or role
+ GW --> S : 401 / 403
+else Authorized
+ GW -> R : registerBundle(student, sections, K)
+ R -> D : BEGIN; reserve unique caller/operation/key
+ D --> R : New or stored result/hash
+ alt Different payload for K
+  R -> D : ROLLBACK
+  R --> GW : 409 key conflict
+ else Completed request
+  R -> D : End transaction
+  R --> GW : Replay stored result
+ else New request
+  R -> D : Lock local student coordination; lock controls in order\nRead history, effective revision and seat count
+  D --> R : Locked facts
+  R -> C : Read active status / admission
+  C --> R : Student status at decision cutoff
+  R -> K : Read effective rules and direct equivalents
+  K --> R : Rule edition, approved mappings
+  R -> V : Read effective scoped waivers if needed
+  V --> R : Waivers or dependency unavailable
+  R -> R : Validate prerequisites, co-reqs and bundle;\ncheck eligibility, effective control and seat limit
+  alt Essential fact unavailable or control paused
+   R -> D : ROLLBACK (key may retry)
+   R --> GW : 503 retryable
+  else Deterministic rejection
+   R -> D : Save rejection result only; COMMIT
+   R --> GW : Rule / full-section rejection
+  else All checks pass
+   R -> D : Save registrations, result, outbox; COMMIT
+   R --> GW : 201 + registration IDs
+   R ->> B : Outbox relay: RegistrationChanged
+  end
+ end
+ GW --> S : Result or retryable error
+end
+@enduml

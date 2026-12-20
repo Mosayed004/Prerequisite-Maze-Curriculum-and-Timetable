@@ -1,0 +1,29 @@
+@startuml class_6_strategy_grade_scale
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide empty members
+abstract class GradeScale {
+ +rank(grade): int
+ +passes(grade, minimum): boolean
+}
+class LetterGradeScale {
+ +rank(grade): int
+}
+class Ctx {
+ -scale: GradeScale
+ +satisfied(requiredVersion, minimum): boolean
+}
+class PrerequisiteRule {
+ +check(ctx)
+}
+class RetakePolicyRule {
+ +check(ctx)
+}
+GradeScale <|-- LetterGradeScale
+Ctx --> "1" GradeScale : selects grading policy
+PrerequisiteRule ..> Ctx
+RetakePolicyRule ..> Ctx
+note bottom of LetterGradeScale : D and P rank 4; F and NP rank 0.\nSQL counterpart: grade_rank().
+@enduml

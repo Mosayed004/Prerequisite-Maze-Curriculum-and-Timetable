@@ -1,0 +1,16 @@
+BEGIN
+--- trigger function switched to SECURITY INVOKER: a registrar dropping a registration fails ---
+ALTER FUNCTION
+SET
+SAVEPOINT
+definer_demo.sql:9: ERROR:  permission denied for table course_section
+CONTEXT:  SQL statement "SELECT 1 FROM course_section WHERE section_id=NEW.section_id FOR UPDATE"
+PL/pgSQL function validate_registration() line 15 at PERFORM
+ROLLBACK
+RESET
+--- SECURITY DEFINER (as shipped in 05_roles_and_security.sql): the same UPDATE works ---
+ALTER FUNCTION
+SET
+UPDATE 1
+RESET
+ROLLBACK

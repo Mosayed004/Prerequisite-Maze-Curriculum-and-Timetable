@@ -1,0 +1,2 @@
+Old Q4 included a cancelled teaching reservation: [('Dr. Mariam Eid', '2026/2027', 'Spring', 'Friday', 62, datetime.time(13, 0), datetime.time(14, 0), 63, datetime.time(13, 0), datetime.time(14, 0))]
+Final Q4 excludes cancelled reservation: []

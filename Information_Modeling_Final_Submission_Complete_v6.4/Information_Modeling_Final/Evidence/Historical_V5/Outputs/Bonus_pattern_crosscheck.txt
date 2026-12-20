@@ -1,0 +1,3 @@
+eligibility: 780 student x section pairs compared, 0 mismatches
+violation codes exercised: {'ALREADY_ENROLLED_OR_PASSED': 164, 'ALT_PREREQ_GROUP_UNSATISFIED': 84, 'COREQ_MISSING': 37, 'OFFERING_UNAVAILABLE': 20, 'PREREQ_MISSING': 390, 'SECTION_FULL': 20, 'SECTION_NOT_OPEN': 600, 'STUDENT_NOT_ACTIVE': 156, 'TIMETABLE_CONFLICT': 3}
+state machine: 25 transitions compared, 0 mismatches

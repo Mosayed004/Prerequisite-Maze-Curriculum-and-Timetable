@@ -1,0 +1,16 @@
+--- v3 draft: same room, same weekday/time, DIFFERENT academic year ---
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+psql:/tmp/probe.sql:10: ERROR:  conflicting key value violates exclusion constraint "ex_room_meeting_overlap"
+DETAIL:  Key (classroom_id, day_of_week, int4range(start_minute, end_minute, '[)'::text))=(1, Monday, [540,630)) conflicts with existing key (classroom_id, day_of_week, int4range(start_minute, end_minute, '[)'::text))=(1, Monday, [540,630)).
+--- v3 draft: 30-seat section placed in a 10-seat room (section 1 above) was ACCEPTED: rows in section_meeting ---
+ count 
+-------
+     1
+(1 row)
+

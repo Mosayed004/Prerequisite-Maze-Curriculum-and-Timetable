@@ -1,0 +1,75 @@
+digraph conceptual {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=0.32, nodesep=0.39, ranksep=1.42, splines=polyline, outputorder=edgesfirst, fontname="Arial", fontsize=21, labelloc=t, labeljust=l];
+  node [fontname="Arial", fontsize=11, shape=plain];
+  edge [color="#465669", fontcolor="#28374a", fontname="Arial", fontsize=9, arrowsize=0.86, dir=both];
+  label=<Conceptual ERD  |  The Prerequisite Maze  |  V6<BR ALIGN="LEFT"/><FONT POINT-SIZE="11">Business entities, roles and participation | 24 entities | 31 relationships</FONT>>;
+  diagram_key [shape=box, style="rounded,filled", fillcolor="#f0f5fa", color="#b7c7dc", fontsize=10, margin="0.17,0.10", label="Circle = optional    Bar = one    Crow's foot = many\nR-numbers identify paired sentences in the Solution Document."];
+  subgraph cluster_0 {
+    style="rounded"; color="#b7c6d6"; fontname="Arial"; fontsize=13; margin=20; label="Admission and degree plan";
+    academic_program [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#ddebf9" ALIGN="LEFT"><B>Academic Program</B></TD></TR></TABLE>>];
+    curriculum_version [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#ddebf9" ALIGN="LEFT"><B>Curriculum Version</B></TD></TR></TABLE>>];
+    student [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#ddebf9" ALIGN="LEFT"><B>Student</B></TD></TR></TABLE>>];
+    curriculum_requirement [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#ddebf9" ALIGN="LEFT"><B>Curriculum Requirement</B></TD></TR></TABLE>>];
+    program_elective_category [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#ddebf9" ALIGN="LEFT"><B>Elective Category</B></TD></TR></TABLE>>];
+    elective_category_course [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#ddebf9" ALIGN="LEFT"><B>Elective Category Course</B></TD></TR></TABLE>>];
+  }
+  subgraph cluster_1 {
+    style="rounded"; color="#b7c6d6"; fontname="Arial"; fontsize=13; margin=20; label="Course catalog and rules";
+    course [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e5ebfa" ALIGN="LEFT"><B>Course</B></TD></TR></TABLE>>];
+    course_version [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e5ebfa" ALIGN="LEFT"><B>Course Version</B></TD></TR></TABLE>>];
+    course_prerequisite [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e5ebfa" ALIGN="LEFT"><B>Course Prerequisite</B></TD></TR></TABLE>>];
+    prerequisite_alternative_group [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e5ebfa" ALIGN="LEFT"><B>Prerequisite Alternative Group</B></TD></TR></TABLE>>];
+    prerequisite_alternative [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e5ebfa" ALIGN="LEFT"><B>Prerequisite Alternative</B></TD></TR></TABLE>>];
+    course_corequisite [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e5ebfa" ALIGN="LEFT"><B>Course Co-requisite</B></TD></TR></TABLE>>];
+    course_equivalency [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e5ebfa" ALIGN="LEFT"><B>Course Equivalency</B></TD></TR></TABLE>>];
+  }
+  subgraph cluster_2 {
+    style="rounded"; color="#b7c6d6"; fontname="Arial"; fontsize=13; margin=20; label="Timetable and enrolment";
+    academic_term [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e2f0eb" ALIGN="LEFT"><B>Academic Term</B></TD></TR></TABLE>>];
+    course_section [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e2f0eb" ALIGN="LEFT"><B>Course Section</B></TD></TR></TABLE>>];
+    classroom [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e2f0eb" ALIGN="LEFT"><B>Classroom</B></TD></TR></TABLE>>];
+    section_meeting [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e2f0eb" ALIGN="LEFT"><B>Section Meeting</B></TD></TR></TABLE>>];
+    instructor [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e2f0eb" ALIGN="LEFT"><B>Instructor</B></TD></TR></TABLE>>];
+    section_instructor_assignment [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e2f0eb" ALIGN="LEFT"><B>Instructor Assignment</B></TD></TR></TABLE>>];
+    course_offering_availability [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e2f0eb" ALIGN="LEFT"><B>Offering Availability Decision</B></TD></TR></TABLE>>];
+    registration [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#e2f0eb" ALIGN="LEFT"><B>Registration</B></TD></TR></TABLE>>];
+  }
+  subgraph cluster_3 {
+    style="rounded"; color="#b7c6d6"; fontname="Arial"; fontsize=13; margin=20; label="Academic administration";
+    academic_user [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#f4e9dc" ALIGN="LEFT"><B>Academic User</B></TD></TR></TABLE>>];
+    academic_exception [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#f4e9dc" ALIGN="LEFT"><B>Academic Exception</B></TD></TR></TABLE>>];
+    audit_log [label=<<TABLE BORDER="1" CELLSPACING="0" CELLBORDER="0" CELLPADDING="5" COLOR="#7a8fa9" BGCOLOR="white"><TR><TD BGCOLOR="#f4e9dc" ALIGN="LEFT"><B>Audit Event</B></TD></TR></TABLE>>];
+  }
+  academic_program -> curriculum_version [arrowtail=teetee, arrowhead=crowodot, label="R01 offers"];
+  curriculum_version -> student [arrowtail=teetee, arrowhead=crowodot, label="R02 admission edition"];
+  curriculum_version -> curriculum_requirement [arrowtail=teetee, arrowhead=crowodot, label="R03 specifies"];
+  course_version -> curriculum_requirement [arrowtail=teetee, arrowhead=crowodot, label="R04 required version"];
+  curriculum_version -> program_elective_category [arrowtail=teetee, arrowhead=crowodot, label="R05 defines"];
+  program_elective_category -> elective_category_course [arrowtail=teetee, arrowhead=crowodot, label="R06 lists"];
+  course_version -> elective_category_course [arrowtail=teetee, arrowhead=crowodot, label="R07 permitted version"];
+  course -> course_version [arrowtail=teetee, arrowhead=crowodot, label="R08 has edition"];
+  course_version -> course_prerequisite [arrowtail=teetee, arrowhead=crowodot, label="R09 target version"];
+  course_version -> course_prerequisite [arrowtail=teetee, arrowhead=crowodot, label="R10 prior version"];
+  course_version -> prerequisite_alternative_group [arrowtail=teetee, arrowhead=crowodot, label="R11 governs target"];
+  prerequisite_alternative_group -> prerequisite_alternative [arrowtail=teetee, arrowhead=crowodot, label="R12 lists choice"];
+  course_version -> prerequisite_alternative [arrowtail=teetee, arrowhead=crowodot, label="R13 qualifying version"];
+  course_version -> course_corequisite [arrowtail=teetee, arrowhead=crowodot, label="R14 target version"];
+  course_version -> course_corequisite [arrowtail=teetee, arrowhead=crowodot, label="R15 companion version"];
+  course_version -> course_equivalency [arrowtail=teetee, arrowhead=crowodot, label="R16 source version"];
+  course_version -> course_equivalency [arrowtail=teetee, arrowhead=crowodot, label="R17 satisfied version"];
+  course_version -> course_section [arrowtail=teetee, arrowhead=crowodot, label="R18 is offered as"];
+  academic_term -> course_section [arrowtail=teetee, arrowhead=crowodot, label="R19 schedules"];
+  course_section -> section_meeting [arrowtail=teetee, arrowhead=crowodot, label="R20 includes meeting"];
+  classroom -> section_meeting [arrowtail=teetee, arrowhead=crowodot, label="R21 hosts"];
+  course_section -> section_instructor_assignment [arrowtail=teetee, arrowhead=crowodot, label="R22 has assignment"];
+  instructor -> section_instructor_assignment [arrowtail=teetee, arrowhead=crowodot, label="R23 assigns instructor"];
+  course_version -> course_offering_availability [arrowtail=teetee, arrowhead=crowodot, label="R24 covers version"];
+  academic_term -> course_offering_availability [arrowtail=teetee, arrowhead=crowodot, label="R25 applies in term"];
+  student -> registration [arrowtail=teetee, arrowhead=crowodot, label="R26 holds"];
+  course_section -> registration [arrowtail=teetee, arrowhead=crowodot, label="R27 receives registration"];
+  student -> academic_exception [arrowtail=teetee, arrowhead=crowodot, label="R28 beneficiary"];
+  course_version -> academic_exception [arrowtail=teetee, arrowhead=crowodot, label="R29 waiver scope"];
+  academic_term -> academic_exception [arrowtail=teeodot, arrowhead=crowodot, label="R30 optional term scope"];
+  academic_user -> academic_exception [arrowtail=teeodot, arrowhead=crowodot, label="R31 optional decision maker"];
+  audit_log [tooltip="Audit evidence has no live foreign-key target."];
+}

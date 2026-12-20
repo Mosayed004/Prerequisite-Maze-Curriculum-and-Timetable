@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="440" viewBox="0 0 1050 440">
+<defs>
+ <marker id="sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1d5790"/></marker>
+ <marker id="async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#ba6015"/></marker>
+</defs>
+<rect width="1050" height="440" fill="white"/>
+<g font-family="Arial" font-size="14" text-anchor="middle" fill="#213247" stroke="#435c70" stroke-width="1.2">
+ <g id="web"><rect x="306" y="9" width="120" height="27" rx="6" fill="#edf3f6"/><text x="366" y="27" stroke="none">Student web</text></g>
+ <g id="mobile"><rect x="465" y="9" width="128" height="27" rx="6" fill="#edf3f6"/><text x="529" y="27" stroke="none">Student mobile</text></g>
+ <g id="admin"><rect x="629" y="9" width="118" height="27" rx="6" fill="#edf3f6"/><text x="688" y="27" stroke="none">Staff admin</text></g>
+ <g id="idp"><rect x="90" y="59" width="165" height="37" rx="6" fill="#e6edf8"/><text x="172" y="75" stroke="none">Identity provider</text><text x="172" y="90" stroke="none" font-size="12">OIDC / JWKS</text></g>
+ <g id="gw"><rect x="431" y="68" width="195" height="51" rx="6" fill="#fff0cd"/><text x="528" y="86" stroke="none" font-weight="bold">API gateway</text><text x="528" y="100" stroke="none" font-size="12">Auth, route, key forwarding</text></g>
+ <g id="cache"><rect x="742" y="65" width="125" height="43" rx="9" fill="#edf3f6"/><text x="804" y="82" stroke="none">Rules cache</text><text x="804" y="97" stroke="none" font-size="12">immutable editions</text></g>
+ <g id="mail"><rect x="897" y="65" width="132" height="43" rx="6" fill="#e6edf8"/><text x="963" y="91" stroke="none">Email / SMS</text></g>
+ <g id="scs"><rect x="30" y="167" width="160" height="39" rx="6" fill="#cfe8ff"/><text x="110" y="182" stroke="none" font-weight="bold">SCS</text><text x="110" y="198" stroke="none" font-size="12">Student and curriculum</text></g>
+ <g id="ccs"><rect x="236" y="167" width="140" height="39" rx="6" fill="#d9f2d0"/><text x="306" y="182" stroke="none" font-weight="bold">CCS</text><text x="306" y="198" stroke="none" font-size="12">Course catalog</text></g>
+ <g id="reg"><rect x="449" y="167" width="158" height="39" rx="6" fill="#ffd9d9"/><text x="528" y="182" stroke="none" font-weight="bold">REG</text><text x="528" y="198" stroke="none" font-size="12">Registration and records</text></g>
+ <g id="sch"><rect x="681" y="167" width="130" height="39" rx="6" fill="#fff0c2"/><text x="746" y="182" stroke="none" font-weight="bold">SCH</text><text x="746" y="198" stroke="none" font-size="12">Scheduling</text></g>
+ <g id="gov"><rect x="882" y="167" width="144" height="39" rx="6" fill="#e6dcf5"/><text x="954" y="182" stroke="none" font-weight="bold">GOV</text><text x="954" y="198" stroke="none" font-size="12">Governance</text></g>
+ <g id="scsdb"><rect x="25" y="318" width="170" height="42" rx="8" fill="#cfe8ff"/><text x="110" y="335" stroke="none">SCS DB</text><text x="110" y="351" stroke="none" font-size="12">6 domain tables</text></g>
+ <g id="ccsdb"><rect x="227" y="318" width="157" height="42" rx="8" fill="#d9f2d0"/><text x="306" y="335" stroke="none">CCS DB</text><text x="306" y="351" stroke="none" font-size="12">7 domain tables</text></g>
+ <g id="regdb"><rect x="438" y="309" width="180" height="60" rx="8" fill="#ffd9d9"/><text x="528" y="326" stroke="none">REG DB</text><text x="528" y="342" stroke="none" font-size="12">1 table + controls, locks,</text><text x="528" y="357" stroke="none" font-size="12">request results, outbox</text></g>
+ <g id="schdb"><rect x="668" y="318" width="157" height="42" rx="8" fill="#fff0c2"/><text x="746" y="335" stroke="none">SCH DB</text><text x="746" y="351" stroke="none" font-size="12">7 tables + outbox</text></g>
+ <g id="govdb"><rect x="875" y="318" width="158" height="42" rx="8" fill="#e6dcf5"/><text x="954" y="335" stroke="none">GOV DB</text><text x="954" y="351" stroke="none" font-size="12">3 tables + event IDs</text></g>
+ <g id="bus"><rect x="660" y="395" width="172" height="38" rx="5" fill="#fcebdc"/><text x="746" y="411" stroke="none">RabbitMQ broker</text><text x="746" y="425" stroke="none" font-size="12">committed events</text></g>
+</g>
+<!-- Paths are identified by source and destination to match both editable architecture graphs. -->
+<g fill="none" stroke="#1d5790" stroke-width="1.45">
+ <path id="web-gw" d="M366 36 V45 H471 V68"/><polygon points="471.0,68.0 467.0,60.0 475.0,60.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="mobile-gw" d="M529 36 V68"/><polygon points="529.0,68.0 525.0,60.0 533.0,60.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="admin-gw" d="M688 36 V45 H586 V68"/><polygon points="586.0,68.0 582.0,60.0 590.0,60.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="gw-idp" d="M431 80 H255"/><polygon points="255.0,80.0 263.0,76.0 263.0,84.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="gw-scs" d="M452 119 V131 H110 V167"/><polygon points="110.0,167.0 106.0,159.0 114.0,159.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="gw-ccs" d="M485 119 V142 H306 V167"/><polygon points="306.0,167.0 302.0,159.0 310.0,159.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="gw-reg" d="M528 119 V167"/><polygon points="528.0,167.0 524.0,159.0 532.0,159.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="gw-sch" d="M570 119 V142 H746 V167"/><polygon points="746.0,167.0 742.0,159.0 750.0,159.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="gw-gov" d="M605 119 V131 H954 V167"/><polygon points="954.0,167.0 950.0,159.0 958.0,159.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="scs-ccs" d="M190 186 H236"/><polygon points="236.0,186.0 228.0,190.0 228.0,182.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="sch-ccs" d="M725 206 V226 H355 V206"/><polygon points="355.0,206.0 359.0,214.0 351.0,214.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="reg-scs" d="M470 206 V245 H75 V206"/><polygon points="75.0,206.0 79.0,214.0 71.0,214.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="reg-ccs" d="M490 206 V214 H335 V206"/><polygon points="335.0,206.0 339.0,214.0 331.0,214.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="reg-gov" d="M562 206 V258 H900 V206"/><polygon points="900.0,206.0 904.0,214.0 896.0,214.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="sch-reg" d="M681 194 H607"/><polygon points="607.0,194.0 615.0,190.0 615.0,198.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="reg-sch" d="M607 178 H681"/><polygon points="681.0,178.0 673.0,182.0 673.0,174.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="reg-cache" d="M607 169 H650 V87 H742"/><polygon points="742.0,87.0 734.0,91.0 734.0,83.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="gov-scs" d="M918 206 V279 H48 V206"/><polygon points="48.0,206.0 52.0,214.0 44.0,214.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="gov-mail" d="M1001 167 V108"/><polygon points="1001.0,108.0 1005.0,116.0 997.0,116.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="scs-scsdb" d="M110 206 V318"/><polygon points="110.0,318.0 106.0,310.0 114.0,310.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="ccs-ccsdb" d="M306 206 V318"/><polygon points="306.0,318.0 302.0,310.0 310.0,310.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="reg-regdb" d="M528 206 V309"/><polygon points="528.0,309.0 524.0,301.0 532.0,301.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="sch-schdb" d="M746 206 V318"/><polygon points="746.0,318.0 742.0,310.0 750.0,310.0" fill="#1d5790" stroke="none" marker-end="none"/>
+ <path id="gov-govdb" d="M954 206 V318"/><polygon points="954.0,318.0 950.0,310.0 958.0,310.0" fill="#1d5790" stroke="none" marker-end="none"/>
+</g>
+<g fill="none" stroke="#ba6015" stroke-width="1.6" stroke-dasharray="6 4">
+ <path id="sch-bus" d="M799 206 V295 H846 V414 H832"/><polygon points="832.0,414.0 840.0,410.0 840.0,418.0" fill="#ba6015" stroke="none" marker-end="none"/>
+ <path id="reg-bus" d="M590 206 V295 H630 V414 H660"/><polygon points="660.0,414.0 652.0,418.0 652.0,410.0" fill="#ba6015" stroke="none" marker-end="none"/>
+ <path id="bus-reg" d="M660 426 H414 V186 H449"/><polygon points="449.0,186.0 441.0,190.0 441.0,182.0" fill="#ba6015" stroke="none" marker-end="none"/>
+ <path id="bus-gov" d="M832 426 H1040 V185 H1026"/><polygon points="1026.0,185.0 1034.0,181.0 1034.0,189.0" fill="#ba6015" stroke="none" marker-end="none"/>
+</g>
+<g font-family="Arial" font-size="13" font-weight="bold" fill="#1d5790" text-anchor="middle">
+ <text x="417" y="42">H</text><text x="540" y="56">H</text><text x="640" y="42">H</text><text x="341" y="76">I</text>
+ <text x="150" y="127">G1</text><text x="360" y="138">G2</text><text x="542" y="151">G4</text><text x="691" y="138">G3</text><text x="902" y="127">G5</text>
+ <text x="213" y="181">V</text><text x="649" y="222">V</text><text x="172" y="240">Q1</text><text x="405" y="212">Q2</text><text x="862" y="254">Q3</text>
+ <text x="644" y="190">P</text><text x="644" y="174">Q4</text><text x="701" y="83">C</text><text x="849" y="275">N1</text><text x="1017" y="146">N2</text>
+ <text x="128" y="308">SQL</text><text x="325" y="308">SQL</text><text x="547" y="303">SQL</text><text x="765" y="308">SQL</text><text x="973" y="308">SQL</text>
+</g>
+<g font-family="Arial" font-size="13" font-weight="bold" fill="#945014" text-anchor="middle">
+ <text x="855" y="386">E1</text><text x="641" y="386">E2</text><text x="451" y="422">E1</text><text x="1000" y="422">E2</text>
+</g>
+</svg>

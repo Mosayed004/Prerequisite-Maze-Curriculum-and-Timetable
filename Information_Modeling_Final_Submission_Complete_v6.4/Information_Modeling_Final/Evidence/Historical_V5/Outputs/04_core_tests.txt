@@ -1,0 +1,444 @@
+SET
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ seq | test_id |                                                        purpose                                                         | result |                             expected                             |                                                          actual                                                           
+-----+---------+------------------------------------------------------------------------------------------------------------------------+--------+------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------
+   1 | T01     | Schema has 25 base tables                                                                                              | PASS   | 25                                                               | 25
+   2 | T02     | FK: student with unknown program rejected                                                                              | PASS   | ERR 23503%                                                       | ERR 23503: insert or update on table "student" violates foreign key constraint "student_program_id_fkey"
+   3 | T03     | UNIQUE: duplicate student email rejected                                                                               | PASS   | ERR 23505%                                                       | ERR 23505: duplicate key value violates unique constraint "student_email_key"
+   4 | T04     | CHECK: curriculum end before start rejected                                                                            | PASS   | ERR 23514%                                                       | ERR 23514: new row for relation "curriculum_version" violates check constraint "ck_curriculum_dates"
+   5 | T05     | CHECK: non-positive credit hours rejected                                                                              | PASS   | ERR 23514%                                                       | ERR 23514: new row for relation "course_version" violates check constraint "ck_course_version_credits"
+   6 | T06     | CHECK: invalid grade symbol rejected                                                                                   | PASS   | ERR 23514%                                                       | ERR 23514: new row for relation "registration" violates check constraint "ck_registration_grade"
+   7 | T07     | CHECK: Completed registration without grade rejected                                                                   | PASS   | ERR 23514%                                                       | ERR 23514: new row for relation "registration" violates check constraint "ck_completed_grade"
+   8 | T08     | Self-prerequisite rejected                                                                                             | PASS   | ERR %                                                            | ERR P0001: A course version cannot be its own prerequisite
+   9 | T09     | Prerequisite cycle (CS101 <- CS401 <- ... <- CS101) rejected                                                           | PASS   | ERR P0001: Prerequisite graph cycle%                             | ERR P0001: Prerequisite graph cycle detected
+  10 | T10     | Cycle through an alternative group rejected                                                                            | PASS   | ERR P0001: Prerequisite graph cycle%                             | ERR P0001: Prerequisite graph cycle detected
+  11 | T11     | Assigned curriculum must match student program                                                                         | PASS   | ERR P0001: Assigned curriculum must belong%                      | ERR P0001: Assigned curriculum must belong to the student program
+  12 | T12     | Overlapping curriculum assignment periods rejected                                                                     | PASS   | ERR P0001: Student curriculum assignment periods may not overlap | ERR P0001: Student curriculum assignment periods may not overlap
+  13 | T13     | Historical curriculum preserved: student 4 on CS-2019 in 2023-01-01, CS-2023 today                                     | PASS   | CS-2019,CS-2023                                                  | CS-2019,CS-2023
+  14 | T14     | Overlapping versions of the same course rejected                                                                       | PASS   | ERR P0001: Course version effective periods overlap%             | ERR P0001: Course version effective periods overlap for course_id 3
+  15 | T15     | Curriculum change does not alter old student requirements (student 1 still has 13 CS-2019 requirements)                | PASS   | 13                                                               | 13
+  16 | T16     | Equivalency between two versions of the same course rejected                                                           | PASS   | ERR P0001: Equivalency must relate two different courses%        | ERR P0001: Equivalency must relate two different courses (versions of one course are the same course)
+  17 | T17     | Student program change blocked after curriculum assignment                                                             | PASS   | ERR P0001: Program change%                                       | ERR P0001: Program change after curriculum assignment must be done by a new student record / migration procedure
+  18 | T18     | Room double booking within a term rejected (exclusion constraint)                                                      | PASS   | ERR 23P01%                                                       | ERR 23P01: conflicting key value violates exclusion constraint "ex_room_meeting_overlap"
+  19 | T19     | Same room/day/time in DIFFERENT terms allowed (seed has R101 Mon 09:00 in terms 4 and 5)                               | PASS   | 2                                                                | 2
+  20 | T20     | Room smaller than section capacity rejected                                                                            | PASS   | ERR P0001: Room capacity%                                        | ERR P0001: Room capacity (12) is below section capacity (25)
+  21 | T21     | Raising section capacity above its room rejected                                                                       | PASS   | ERR P0001: Section capacity exceeds%                             | ERR P0001: Section capacity exceeds the capacity of one of its rooms
+  22 | T22     | Meeting before 07:00 rejected                                                                                          | PASS   | ERR 23514%                                                       | ERR 23514: new row for relation "section_meeting" violates check constraint "ck_meeting_hours"
+  23 | T23     | Meeting shorter than 30 min rejected                                                                                   | PASS   | ERR 23514%                                                       | ERR 23514: new row for relation "section_meeting" violates check constraint "ck_meeting_duration"
+  24 | T24     | Overlapping meetings inside one section rejected                                                                       | PASS   | ERR P0001: Section has overlapping meetings%                     | ERR P0001: Section has overlapping meetings on Wednesday
+  25 | T25     | Instructor double-booking on assignment rejected                                                                       | PASS   | ERR P0001: Instructor has an overlapping%                        | ERR P0001: Instructor has an overlapping section meeting
+  26 | T26     | Eligible student registers (student 17 -> CS302 sec, seats free)                                                       | PASS   | REGISTERED                                                       | REGISTERED
+  27 | T27     | Idempotent retry: second identical request is ALREADY_REGISTERED, one row                                              | PASS   | REGISTERED,ALREADY_REGISTERED,rows=1                             | REGISTERED,ALREADY_REGISTERED,rows=1
+  28 | T28     | Missing mandatory prerequisite (student 3 -> CS302)                                                                    | PASS   | PREREQ_MISSING                                                   | PREREQ_MISSING
+  29 | T29     | Unsatisfied alternative group (student 17 has CS201 but neither CS210 nor MATH201 -> CS202)                            | PASS   | ALT_PREREQ_GROUP_UNSATISFIED                                     | ALT_PREREQ_GROUP_UNSATISFIED
+  30 | T30     | Satisfied alternative group (student 13 has MATH201 -> CS202)                                                          | PASS   | REGISTERED                                                       | REGISTERED
+  31 | T31     | Minimum grade enforced: CS201 grade C satisfies CS202 min C (student 2 repeat blocked as already passed)               | PASS   | ALREADY_ENROLLED_OR_PASSED                                       | ALREADY_ENROLLED_OR_PASSED
+  32 | T32     | Approved equivalency CS250=>CS301 satisfies prerequisite group of CS320 for student 4                                  | PASS   | true                                                             | true
+  33 | T33     | Rejected equivalency not used (STAT201 does NOT satisfy MATH201 for student 9)                                         | PASS   | false                                                            | false
+  34 | T34     | Pending equivalency not used (CS210 does NOT satisfy MATH201 for student 1)                                            | PASS   | false                                                            | false
+  35 | T35     | Concurrent co-requisite pair registered together (student 4: CS330+CS331 bundle)                                       | PASS   | REGISTERED,REGISTERED,rows=2                                     | REGISTERED,REGISTERED,rows=2
+  36 | T36     | Co-requisite alone rejected and nothing persisted                                                                      | PASS   | COREQ_MISSING,rows=0                                             | COREQ_MISSING,rows=0
+  37 | T37     | Approved waiver exists only for its own student/course/term/type                                                       | PASS   | true,false,false,false,false                                     | true,false,false,false,false
+  38 | T38     | Waiver is term-scoped (student 3 CS302 waiver valid term 4 only)                                                       | PASS   | true,false                                                       | true,false
+  39 | T39     | Waived student 5 is enrolled in CS310 without CS201 (seed row passes trigger)                                          | PASS   | Enrolled                                                         | Enrolled
+  40 | T40     | Waiver does not leak to another course (student 5 -> CS302 still blocked)                                              | PASS   | PREREQ_MISSING                                                   | PREREQ_MISSING
+  41 | T41     | Rejected waiver gives no access (student 6 -> CS310)                                                                   | PASS   | PREREQ_MISSING                                                   | PREREQ_MISSING
+  42 | T42     | Full section rejected (student 2 eligible but CS310 has 3/3)                                                           | PASS   | SECTION_FULL                                                     | SECTION_FULL
+  43 | T43     | Only capacity seats sold: 3 sequential requests for a 2-seat section                                                   | PASS   | REGISTERED,REGISTERED,SECTION_FULL                               | REGISTERED,REGISTERED,SECTION_FULL
+  44 | T44     | Student timetable conflict rejected (student 2 already in a Mon 10:30-11:00 meeting; CS410 is Mon 10:30-12:00)         | PASS   | TIMETABLE_CONFLICT                                               | TIMETABLE_CONFLICT
+  45 | T45     | Retake after failure recorded as attempt 2 (student 2 CS301)                                                           | PASS   | 2                                                                | 2
+  46 | T46     | Retake after failed CS101 (student 8) and CS102 (student 7) are attempt 2                                              | PASS   | 2,2                                                              | 2,2
+  47 | T47     | Re-taking a passed course blocked (student 1 -> CS301 sec 2)                                                           | PASS   | ALREADY_ENROLLED_OR_PASSED                                       | ALREADY_ENROLLED_OR_PASSED
+  48 | T48     | Suspended student cannot register                                                                                      | PASS   | STUDENT_NOT_ACTIVE                                               | STUDENT_NOT_ACTIVE
+  49 | T49     | Planned (not Open) section rejected                                                                                    | PASS   | SECTION_NOT_OPEN                                                 | SECTION_NOT_OPEN
+  50 | T50     | Offering marked Unavailable blocks registration                                                                        | PASS   | OFFERING_UNAVAILABLE                                             | OFFERING_UNAVAILABLE
+  51 | T51     | Unknown section reported without crashing                                                                              | PASS   | REJECTED                                                         | REJECTED
+  52 | T52     | Dropped registration can be re-added; attempt number unchanged                                                         | PASS   | REGISTERED,attempt=1                                             | REGISTERED,attempt=1
+  53 | T53     | Completed registration is immutable                                                                                    | PASS   | ERR P0001: Registration in terminal status Completed%            | ERR P0001: Registration in terminal status Completed cannot change
+  54 | T54     | Invalid transition Enrolled -> Waitlisted rejected                                                                     | PASS   | ERR P0001: Invalid status transition%                            | ERR P0001: Invalid status transition Enrolled -> Waitlisted
+  55 | T55     | Instructor cannot approve an exception                                                                                 | PASS   | ERR P0001: Approver is not an active%                            | ERR P0001: Approver is not an active Registrar/ProgramCoordinator/Admin
+  56 | T56     | Suspended registrar cannot approve                                                                                     | PASS   | ERR P0001: Approver is not an active%                            | ERR P0001: Approver is not an active Registrar/ProgramCoordinator/Admin
+  57 | T57     | Program coordinator can approve with reason                                                                            | PASS   | OK                                                               | OK
+  58 | T58     | Approved exception without reason rejected                                                                             | PASS   | ERR P0001: Approved exceptions require a reason                  | ERR P0001: Approved exceptions require a reason
+  59 | T59     | Audit trail written for exception changes                                                                              | PASS   | true                                                             | true
+  60 | T60     | Q2 reports exactly CS210 as graduation-blocking course                                                                 | PASS   | CS210                                                            | CS210
+  61 | T61     | Q1: students blocked from section 22 (CS302)                                                                           | PASS   | 3,5,6,7,8,9,10,14                                                | 3,5,6,7,8,9,10,14
+  62 | T62     | Q9: detective check finds the 2 seeded legacy prerequisite violators (students 3 and 14)                               | PASS   | 3,14                                                             | 3,14
+  63 | T63     | Seed: >=15 rows in every main table                                                                                    | PASS   | true                                                             | true
+  64 | T64     | Seat accounting view: CS310 section has 0 seats remaining                                                              | PASS   | 0                                                                | 0
+  65 | T65     | Minimum grade is enforced: student 2 earned C in CS201 -> satisfies min C, not min B                                   | PASS   | true,false                                                       | true,false
+  66 | T66     | A failed attempt never satisfies a requirement (student 2 failed CS301; student 8 failed CS101 then passed the retake) | PASS   | false,true                                                       | false,true
+  67 | T67     | Registration student cannot be changed (active Enrolled row)                                                           | PASS   | ERR P0001: Registration identity cannot change: student_id%      | ERR P0001: Registration identity cannot change: student_id is fixed; drop the registration and register the other student
+  68 | T68     | A Completed (history) registration cannot be moved to another section                                                  | PASS   | ERR P0001: Registration identity cannot change: a Completed%     | ERR P0001: Registration identity cannot change: a Completed registration keeps its section (it is academic history)
+  69 | T69     | A Completed registration cannot be deleted (academic history)                                                          | PASS   | ERR P0001: A Completed registration is academic history%         | ERR P0001: A Completed registration is academic history and cannot be deleted
+  70 | T70     | An Enrolled registration (not yet history) can still be deleted by the owner (data-entry correction)                   | PASS   | OK                                                               | OK
+(70 rows)
+
+ passed | failed | total |   completeness   
+--------+--------+-------+------------------
+     70 |      0 |    70 | all 70 tests ran
+(1 row)
+
+ROLLBACK
+RESET

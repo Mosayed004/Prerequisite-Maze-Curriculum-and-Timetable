@@ -1,0 +1,42 @@
+@startuml class_4_composite_rules
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide empty members
+abstract class RegistrationRule {
+ +check(ctx): List<ViolationCode>
+}
+class CompositeRule {
+ -rules: List<RegistrationRule>
+ +check(ctx)
+}
+class StudentActiveRule
+class SectionOpenRule
+class RegistrationWindowRule
+class OfferingAvailableRule
+class RetakePolicyRule
+class PrerequisiteRule
+class CorequisiteRule
+class TimetableRule
+class CapacityRule
+class Ctx {
+ studentId
+ sectionId
+ repo: AcademicRepository
+ scale: GradeScale
+}
+RegistrationRule <|-- CompositeRule
+RegistrationRule <|-- StudentActiveRule
+RegistrationRule <|-- SectionOpenRule
+RegistrationRule <|-- RegistrationWindowRule
+RegistrationRule <|-- OfferingAvailableRule
+RegistrationRule <|-- RetakePolicyRule
+RegistrationRule <|-- PrerequisiteRule
+RegistrationRule <|-- CorequisiteRule
+RegistrationRule <|-- TimetableRule
+RegistrationRule <|-- CapacityRule
+CompositeRule o-- "1..*" RegistrationRule : children
+RegistrationRule ..> Ctx
+@enduml

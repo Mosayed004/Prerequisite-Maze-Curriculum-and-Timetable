@@ -1,0 +1,7 @@
+body{font-family:"DejaVu Sans",Arial,sans-serif;font-size:9.5pt;line-height:1.35;color:#111}
+h1{font-size:17pt;color:#1F3A5F;border-bottom:2px solid #1F3A5F;padding-bottom:3px}
+h2{font-size:13pt;color:#1F3A5F;margin-top:16px}h3{font-size:11pt;color:#1F3A5F}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:8pt;page-break-inside:auto}
+tr{page-break-inside:avoid}th,td{border:1px solid #9aa5b1;padding:2px 4px;vertical-align:top;word-break:break-word}
+th{background:#dfe8f3}code{font-family:"DejaVu Sans Mono",monospace;font-size:8pt;background:#f2f4f7;padding:0 2px;word-break:break-all}
+pre{background:#f2f4f7;padding:5px;font-size:8pt;white-space:pre-wrap;word-break:break-word}blockquote{border-left:3px solid #9aa5b1;margin-left:0;padding-left:8px;color:#333}

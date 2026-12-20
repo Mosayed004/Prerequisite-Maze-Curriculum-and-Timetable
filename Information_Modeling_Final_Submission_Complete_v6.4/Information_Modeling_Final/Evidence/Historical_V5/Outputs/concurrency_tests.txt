@@ -1,0 +1,15 @@
+=== Test A: seat limit under concurrency (section 22, capacity 2) ===
+17 -> SECTION_FULL
+17 -> SECTION_FULL
+18 -> SECTION_FULL
+19 -> REGISTERED
+2 -> REGISTERED
+20 -> SECTION_FULL
+Enrolled rows in section 22: 2 (capacity 2); rows for student 17: 0 (must be <= 1); unexpected outcomes: 0
+RESULT A: PASS
+=== Test B: duplicate retries (student 17, section 21, 3 identical simultaneous requests) ===
+17 -> ALREADY_REGISTERED
+17 -> ALREADY_REGISTERED
+17 -> REGISTERED
+REGISTERED: 1, ALREADY_REGISTERED: 2, rows: 1
+RESULT B: PASS

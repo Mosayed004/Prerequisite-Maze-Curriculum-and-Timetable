@@ -1,0 +1,53 @@
+Mutation checks of 06_role_tests.sql (PostgreSQL 16.16 sandbox). Each mutation deliberately weakens the security configuration of a CLONE of the configured database; the permission tests must notice. Role attributes are cluster-wide, so 05 is re-run after each mutation to restore them.
+Baseline (unmodified):  68 | 0 | 68 | all 68 tests ran
+
+MUTATION: instructor SELECT policy weakened to USING (true)
+   SQL applied to a copy of the configured database: ALTER POLICY p_registration_instr_sel ON registration USING (true)
+   summary: 64 |      4 |    68 | all 68 tests ran
+   failing tests:  R20 R21 R94 R96 
+
+MUTATION: registrar granted UPDATE on student_id and section_id
+   SQL applied to a copy of the configured database: GRANT UPDATE (student_id, section_id) ON registration TO r_registrar
+   summary: 63 |      5 |    68 | all 68 tests ran
+   failing tests:  R47 R48 R70 R71 R72 
+
+MUTATION: row-level security disabled on registration
+   SQL applied to a copy of the configured database: ALTER TABLE registration DISABLE ROW LEVEL SECURITY
+   preflight: STOPS (pgAdmin halts the script here; plain psql prints the error and carries on)
+   summary: 63 |      5 |    68 | all 68 tests ran
+   failing tests:  R03 R20 R21 R23 R96 
+
+MUTATION: instructor UPDATE policy dropped
+   SQL applied to a copy of the configured database: DROP POLICY p_registration_instr_upd ON registration
+   preflight: STOPS (pgAdmin halts the script here; plain psql prints the error and carries on)
+   summary: 62 |      6 |    68 | all 68 tests ran
+   failing tests:  R22 R88 R89 R90 R93 R94 
+
+MUTATION: r_report given BYPASSRLS
+   SQL applied to a copy of the configured database: ALTER ROLE r_report BYPASSRLS
+   preflight: STOPS (pgAdmin halts the script here; plain psql prints the error and carries on)
+   summary: 67 |      1 |    68 | all 68 tests ran
+   failing tests:  R97 
+
+MUTATION: r_instructor given BYPASSRLS
+   SQL applied to a copy of the configured database: ALTER ROLE r_instructor BYPASSRLS
+   preflight: STOPS (pgAdmin halts the script here; plain psql prints the error and carries on)
+   summary: 63 |      5 |    68 | all 68 tests ran
+   failing tests:  R20 R21 R23 R96 R97 
+
+MUTATION: registrar granted SELECT on audit_log
+   SQL applied to a copy of the configured database: GRANT SELECT ON audit_log TO r_registrar
+   summary: 67 |      1 |    68 | all 68 tests ran
+   failing tests:  R43 
+
+MUTATION: registration trigger function switched to SECURITY INVOKER
+   SQL applied to a copy of the configured database: ALTER FUNCTION validate_registration() SECURITY INVOKER
+   summary: 62 |      6 |    68 | all 68 tests ran
+   failing tests:  R22 R63 R81 R82 R90 R92 
+
+MUTATION: instructor guard trigger dropped
+   SQL applied to a copy of the configured database: DROP TRIGGER trg_a_instructor_guard ON registration
+   preflight: STOPS (pgAdmin halts the script here; plain psql prints the error and carries on)
+   summary: 66 |      2 |    68 | all 68 tests ran
+   failing tests:  R88 R89 
+

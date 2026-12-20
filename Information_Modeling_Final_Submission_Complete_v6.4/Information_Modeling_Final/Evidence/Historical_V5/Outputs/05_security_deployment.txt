@@ -1,0 +1,16 @@
+05_roles_and_security.sql: deployment record (PostgreSQL 16.16 sandbox, superuser, pristine cluster; the roles did not exist before run 1)
+--- run 1 (psql -v ON_ERROR_STOP=1):
+NOTICE:  05_roles_and_security.sql: configuring database "academic_management" as user "postgres"
+NOTICE:  05_roles_and_security.sql: self-verification passed (19 checks) in database "academic_management"; committing.
+state after run 1: r_* roles=6, RLS enabled on registration=true, policies=3, guard trigger=1
+catalog snapshot after run 1: a5c478e7c1b1aba05e9020e8e03eaee8  (317 catalog facts)
+--- run 2:
+NOTICE:  05_roles_and_security.sql: configuring database "academic_management" as user "postgres"
+NOTICE:  05_roles_and_security.sql: self-verification passed (19 checks) in database "academic_management"; committing.
+catalog snapshot after run 2: a5c478e7c1b1aba05e9020e8e03eaee8  (317 catalog facts)
+=> identical to run 1 (idempotent: no duplicate roles, policies, triggers; nothing changed)
+--- run 3:
+NOTICE:  05_roles_and_security.sql: configuring database "academic_management" as user "postgres"
+NOTICE:  05_roles_and_security.sql: self-verification passed (19 checks) in database "academic_management"; committing.
+catalog snapshot after run 3: a5c478e7c1b1aba05e9020e8e03eaee8  (317 catalog facts)
+=> identical to run 1 (idempotent: no duplicate roles, policies, triggers; nothing changed)

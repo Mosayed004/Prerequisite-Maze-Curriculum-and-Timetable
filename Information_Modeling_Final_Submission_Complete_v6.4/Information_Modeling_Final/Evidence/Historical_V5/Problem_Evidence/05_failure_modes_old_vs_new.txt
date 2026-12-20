@@ -1,0 +1,26 @@
+# 05_roles_and_security.sql: what happens when a statement in the middle fails. OLD version (05_previous_version.sql) versus the final version.
+# Run on a DISPOSABLE sandbox cluster (PostgreSQL 16.16, Ubuntu): before each run every database and the six r_* roles were dropped, the schema and seed were loaded, and a fault was injected. NOT a script for a real cluster (it drops roles).
+
+Fault injected before running 05: the sequence academic_exception_exception_id_seq (needed by a GRANT in the advisor/registrar section, i.e. AFTER the roles and the first privileges, BEFORE row-level security) has been renamed.
+
+=== OLD 05 (no transaction): ===
+  [psql -f, default: carries on after errors]
+   errors printed: 2
+   result: r_* roles=6, RLS enabled=true, policies=3, r_report may SELECT registration=true
+  [psql -v ON_ERROR_STOP=1, as run_all.sql does]
+   errors printed: 1
+   result: r_* roles=6, RLS enabled=false, policies=0, r_report may SELECT registration=true
+  [whole file as ONE string through a driver, autocommit on]
+   driver error: relation "academic_exception_exception_id_seq" does not exist
+   result: r_* roles=0, RLS enabled=false, policies=0, r_report may SELECT registration=(role absent)
+
+=== NEW 05 (one transaction, preflight, self-verification): ===
+  [psql -f, default: carries on after errors]
+   errors printed: 39
+   result: r_* roles=0, RLS enabled=false, policies=0, r_report may SELECT registration=(role absent)
+  [psql -v ON_ERROR_STOP=1, as run_all.sql does]
+   errors printed: 1
+   result: r_* roles=0, RLS enabled=false, policies=0, r_report may SELECT registration=(role absent)
+  [whole file as ONE string through a driver, autocommit on]
+   driver error: relation "academic_exception_exception_id_seq" does not exist
+   result: r_* roles=0, RLS enabled=false, policies=0, r_report may SELECT registration=(role absent)

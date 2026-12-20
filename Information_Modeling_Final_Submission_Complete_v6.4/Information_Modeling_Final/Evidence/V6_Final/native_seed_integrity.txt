@@ -1,0 +1,3 @@
+V5 F19 probe: replication-role override admitted an orphan; transaction rolled back.
+V6 F19: normal insert rejected orphan: P0002
+V6 clean seed orphan count: 0

@@ -1,0 +1,54 @@
+@startuml class_3_publish_subscribe
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide empty members
+interface DomainEvent {
+ eventId
+ occurredAt
+}
+class SectionControlChanged {
+ sectionId
+ revision
+ state
+ schedule
+}
+class RegistrationChanged {
+ registrationId
+ action
+ actor
+ oldData
+ newData
+}
+class Outbox {
+ +add(event)
+ +pending()
+}
+class OutboxRelay {
+ +publishPending()
+}
+interface EventPublisher {
+ +publish(event)
+}
+class RabbitMqPublisher
+interface EventConsumer {
+ +handle(event)
+}
+class SectionSnapshotUpdater
+class AuditRecorder
+class ProcessedEventStore {
+ +seen(eventId): boolean
+ +record(eventId)
+}
+DomainEvent <|.. SectionControlChanged
+DomainEvent <|.. RegistrationChanged
+Outbox o-- "0..*" DomainEvent
+OutboxRelay --> Outbox
+OutboxRelay --> EventPublisher
+EventPublisher <|.. RabbitMqPublisher
+EventConsumer <|.. SectionSnapshotUpdater
+EventConsumer <|.. AuditRecorder
+AuditRecorder ..> ProcessedEventStore
+note bottom of SectionSnapshotUpdater : Ignore older revisions.\nRead-copy only; never opens a seat control.
+@enduml

@@ -1,0 +1,36 @@
+F01 V5 observed behavior reproduced
+F02 V5 observed behavior reproduced
+F03 V5 observed behavior reproduced
+F04 V5 observed behavior reproduced
+F05 V5 observed behavior reproduced
+F06 V5 observed behavior reproduced
+F07 V5 observed behavior reproduced
+F08 V5 observed behavior reproduced
+F09 V5 observed behavior reproduced
+F10 V5 observed behavior reproduced
+F11 V5 observed behavior reproduced
+F12 V5 observed behavior reproduced
+F15/F16 V5 observed behavior reproduced
+F25 V5 observed behavior reproduced
+F01 V6 acceptance passed
+F02 V6 acceptance passed
+F03 V6 acceptance passed
+F04 V6 acceptance passed
+F05 V6 acceptance passed
+F06 V6 acceptance passed
+F07 V6 acceptance passed
+F08 V6 acceptance passed
+F09 V6 acceptance passed
+F10 V6 acceptance passed
+F11 V6 acceptance passed
+F12 V6 acceptance passed
+F15/F16 V6 acceptance passed
+F25 V6 acceptance passed
+Native race passed: two students compete for the last seat
+Native race passed: duplicate registration returns one enrollment
+Native race passed: same student cannot take overlapping sections
+Native race passed: second overlapping room booking rejected at READ COMMITTED
+Native race passed: stale room writer receives serialization failure at REPEATABLE READ
+Native race passed: classroom cannot shrink under a concurrent reservation
+Native race passed: the same instructor cannot be assigned overlapping meetings
+Native race passed: section cannot shrink below concurrently committed enrolment

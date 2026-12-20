@@ -1,0 +1,37 @@
+@startuml class_1_api_gateway
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide empty members
+class ApiGateway {
+ +handle(request): Response
+}
+class JwtAuthFilter {
+ +validate(token): Principal
+}
+class AccessPolicy {
+ +allows(principal, route): boolean
+}
+class RouteTable {
+ +resolve(path): ServiceClient
+}
+interface ServiceClient {
+ +forward(request): Response
+}
+class RegClient
+class StudentClient
+class CatalogClient
+class SchedulingClient
+class GovernanceClient
+ApiGateway *-- "1" JwtAuthFilter
+ApiGateway *-- "1" AccessPolicy
+ApiGateway *-- "1" RouteTable
+RouteTable o-- "5" ServiceClient
+ServiceClient <|.. RegClient
+ServiceClient <|.. StudentClient
+ServiceClient <|.. CatalogClient
+ServiceClient <|.. SchedulingClient
+ServiceClient <|.. GovernanceClient
+note bottom of AccessPolicy : Student can act only on own record.\nStaff roles checked per operation.
+@enduml

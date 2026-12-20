@@ -1,0 +1,20 @@
+run_all.sql executed from an EMPTY database (fresh CREATE DATABASE), psql, sandbox: PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.
+command: psql -d <empty db> -f run_all.sql      exit code: 0      lines containing ERROR: 0
+--- step banners and result summaries extracted from the output:
+##### 01_schema.sql
+##### 02_seed.sql
+##### 03_queries.sql (11 queries)
+##### 04_tests.sql (core tests)
+     70 |      0 |    70 | all 70 tests ran
+##### 05_roles_and_security.sql
+NOTICE:  05_roles_and_security.sql: self-verification passed (19 checks) in database "im_audit_tmp"; committing.
+##### 06_role_tests.sql (permission tests)
+NOTICE:  preflight ok: session_user=postgres, superuser=t, server 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+     68 |      0 |    68 | all 68 tests ran
+##### 07_normalization_demo.sql
+##### done. Concurrency tests (shell, optional): bash concurrency_tests.sh
+--- repeat of 01 on the populated database is refused by its guard:
+01_schema.sql:16: ERROR:  public schema already has tables; run 00_reset.sql deliberately first
+--- 00_reset.sql safeguards:
+00_reset.sql:14: ERROR:  Wrong database: im_audit_tmp
+Refusing: pass -v confirm=YES

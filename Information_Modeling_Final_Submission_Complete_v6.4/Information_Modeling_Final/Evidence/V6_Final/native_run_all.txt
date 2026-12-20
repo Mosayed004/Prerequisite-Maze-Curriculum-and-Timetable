@@ -1,0 +1,1296 @@
+##### 01_schema.sql
+DO
+BEGIN
+CREATE FUNCTION
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE VIEW
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TABLE
+CREATE VIEW
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE VIEW
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE VIEW
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+COMMIT
+##### 02_seed.sql
+SET
+BEGIN
+INSERT 0 3
+INSERT 0 4
+INSERT 0 20
+INSERT 0 21
+INSERT 0 40
+INSERT 0 4
+INSERT 0 6
+INSERT 0 18
+INSERT 0 2
+INSERT 0 4
+INSERT 0 2
+INSERT 0 4
+INSERT 0 9
+INSERT 0 6
+INSERT 0 20
+INSERT 0 8
+INSERT 0 6
+INSERT 0 39
+INSERT 0 6
+INSERT 0 25
+INSERT 0 28
+UPDATE 9
+INSERT 0 1
+INSERT 0 21
+INSERT 0 19
+INSERT 0 10
+INSERT 0 9
+INSERT 0 3
+INSERT 0 5
+INSERT 0 7
+COMMIT
+DO
+##### 03_queries.sql (11 queries)
+SET
+SET
+SET
+=== Q1 Students blocked by prerequisites for section 22 ===
+ student_id |   full_name   |      code      |           detail           
+------------+---------------+----------------+----------------------------
+          3 | Omar Said     | PREREQ_MISSING | Missing prerequisite CS201
+          5 | Youssef Kamal | PREREQ_MISSING | Missing prerequisite CS201
+          6 | Salma Fathy   | PREREQ_MISSING | Missing prerequisite CS201
+          7 | Karim Adel    | PREREQ_MISSING | Missing prerequisite CS201
+          8 | Nour Ibrahim  | PREREQ_MISSING | Missing prerequisite CS201
+          9 | Hana Mostafa  | PREREQ_MISSING | Missing prerequisite CS201
+         10 | Tarek Samy    | PREREQ_MISSING | Missing prerequisite CS201
+         14 | Adham Zaki    | PREREQ_MISSING | Missing prerequisite CS201
+(8 rows)
+
+=== Q2 Graduation blockers with no usable scheduled route by the planning horizon ===
+         label         |                 blocker                 | students_blocked |                                                           students                                                            
+-----------------------+-----------------------------------------+------------------+-------------------------------------------------------------------------------------------------------------------------------
+ CS210                 | NO_SCHEDULED_OFFERING                   |               10 | Hossam Wahba, Jana Mahmoud, Karim Adel, Malak Reda, Mona Ali, Nour Ibrahim, Omar Said, Salma Fathy, Seif Eldin, Youssef Kamal
+ CS310                 | ONLY_CURRENT_OFFERING_FULL              |                9 | Hossam Wahba, Jana Mahmoud, Karim Adel, Malak Reda, Mona Ali, Nour Ibrahim, Omar Said, Salma Fathy, Seif Eldin
+ Engineering Electives | INSUFFICIENT_SCHEDULED_ELECTIVE_CREDITS |                2 | Adham Zaki, Reem Anwar
+(3 rows)
+
+=== Q3 Active room/time double bookings ===
+ building | room_number | academic_year | term_name | day_of_week | section_a | section_b | a_start | a_end | b_start | b_end 
+----------+-------------+---------------+-----------+-------------+-----------+-----------+---------+-------+---------+-------
+(0 rows)
+
+=== Q4 Instructor timetable conflicts ===
+ full_name | academic_year | term_name | day_of_week | section_a | a_start | a_end | section_b | b_start | b_end 
+-----------+---------------+-----------+-------------+-----------+---------+-------+-----------+---------+-------
+(0 rows)
+
+=== Q5 Student timetable conflicts (two Enrolled sections overlapping in the same term) ===
+ full_name | academic_year | term_name | day_of_week | section_a | section_b | a_start | a_end | b_start | b_end 
+-----------+---------------+-----------+-------------+-----------+-----------+---------+-------+---------+-------
+(0 rows)
+
+=== Q6 Section enrolment and remaining capacity (current and future terms) ===
+ section_id |  section  |       term       | section_status | capacity | enrolled_count | seats_remaining | registration_state 
+------------+-----------+------------------+----------------+----------+----------------+-----------------+--------------------
+         14 | CS310-1   | 2026/2027 Fall   | Open           |        3 |              3 |               0 | FULL
+         15 | CS330-1   | 2026/2027 Fall   | Open           |       30 |              1 |              29 | OPEN
+         16 | CS331-1   | 2026/2027 Fall   | Open           |       25 |              1 |              24 | OPEN
+         17 | CS320-1   | 2026/2027 Fall   | Open           |       40 |              1 |              39 | OPEN
+         18 | CS401-1   | 2026/2027 Fall   | Open           |       25 |              0 |              25 | OPEN
+         19 | CS410-1   | 2026/2027 Fall   | Open           |       30 |              0 |              30 | OPEN
+         20 | CS202-2   | 2026/2027 Fall   | Open           |       30 |              0 |              30 | OPEN
+         21 | CS301-2   | 2026/2027 Fall   | Open           |       30 |              1 |              29 | OPEN
+         22 | CS302-1   | 2026/2027 Fall   | Open           |        2 |              0 |               2 | OPEN
+         23 | CS320-2   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         24 | CS401-2   | 2026/2027 Spring | Cancelled      |       25 |              0 |              25 | CANCELLED
+         30 | CS101-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         31 | CS102-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         32 | CS201-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         33 | MATH101-1 | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         34 | MATH102-1 | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         35 | MATH201-1 | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         36 | ENG101-1  | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         37 | STAT201-1 | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         38 | CS202-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         39 | CS301-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+         40 | CS302-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | PLANNED
+(22 rows)
+
+=== Q7 Degree progress for active students, including compulsory and elective credit ===
+ student_id |   full_name   | version_name | compulsory_done | compulsory_total | elective_credits_missing | degree_status 
+------------+---------------+--------------+-----------------+------------------+--------------------------+---------------
+          1 | Ahmed Hassan  | CS-2019      |               9 |               13 |                        0 | OUTSTANDING
+          2 | Mona Ali      | CS-2019      |               6 |               13 |                      3.0 | OUTSTANDING
+          3 | Omar Said     | CS-2023      |               2 |               13 |                      3.0 | OUTSTANDING
+          4 | Laila Nabil   | CS-2019      |               7 |               13 |                      0.0 | OUTSTANDING
+          5 | Youssef Kamal | CS-2023      |               2 |               13 |                      3.0 | OUTSTANDING
+          6 | Salma Fathy   | CS-2023      |               2 |               13 |                      3.0 | OUTSTANDING
+          7 | Karim Adel    | CS-2023      |               2 |               13 |                      3.0 | OUTSTANDING
+          8 | Nour Ibrahim  | CS-2023      |               1 |               13 |                      3.0 | OUTSTANDING
+          9 | Hana Mostafa  | IS-2021      |               4 |                7 |                      3.0 | OUTSTANDING
+         10 | Tarek Samy    | IS-2021      |               1 |                7 |                      3.0 | OUTSTANDING
+         13 | Reem Anwar    | CE-2022      |               7 |                7 |                      3.0 | OUTSTANDING
+         14 | Adham Zaki    | CE-2022      |               1 |                7 |                      3.0 | OUTSTANDING
+         17 | Jana Mahmoud  | CS-2023      |               3 |               13 |                      3.0 | OUTSTANDING
+         18 | Seif Eldin    | CS-2023      |               3 |               13 |                      3.0 | OUTSTANDING
+         19 | Malak Reda    | CS-2023      |               3 |               13 |                      3.0 | OUTSTANDING
+         20 | Hossam Wahba  | CS-2023      |               3 |               13 |                      3.0 | OUTSTANDING
+(16 rows)
+
+=== Q8 Eligibility with reasons for section 15 (CS330) and 22 (CS302), Active students ===
+ student_id |   full_name   | section_id | eligible |                                                                                     reasons                                                                                      
+------------+---------------+------------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+          1 | Ahmed Hassan  |         15 | f        | ALREADY_ENROLLED_OR_PASSED (Student has an active, incomplete or passed attempt)
+          2 | Mona Ali      |         15 | f        | PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+          3 | Omar Said     |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+          4 | Laila Nabil   |         15 | f        | COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+          5 | Youssef Kamal |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+          6 | Salma Fathy   |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+          7 | Karim Adel    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+          8 | Nour Ibrahim  |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+          9 | Hana Mostafa  |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+         10 | Tarek Samy    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+         13 | Reem Anwar    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+         14 | Adham Zaki    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+         17 | Jana Mahmoud  |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+         18 | Seif Eldin    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+         19 | Malak Reda    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+         20 | Hossam Wahba  |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed earlier or taken in the same term)
+          1 | Ahmed Hassan  |         22 | f        | ALREADY_ENROLLED_OR_PASSED (Student has an active, incomplete or passed attempt)
+          2 | Mona Ali      |         22 | t        | -
+          3 | Omar Said     |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+          4 | Laila Nabil   |         22 | f        | ALREADY_ENROLLED_OR_PASSED (Student has an active, incomplete or passed attempt)
+          5 | Youssef Kamal |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+          6 | Salma Fathy   |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+          7 | Karim Adel    |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+          8 | Nour Ibrahim  |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+          9 | Hana Mostafa  |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+         10 | Tarek Samy    |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+         13 | Reem Anwar    |         22 | f        | ALREADY_ENROLLED_OR_PASSED (Student has an active, incomplete or passed attempt)
+         14 | Adham Zaki    |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+         17 | Jana Mahmoud  |         22 | t        | -
+         18 | Seif Eldin    |         22 | t        | -
+         19 | Malak Reda    |         22 | t        | -
+         20 | Hossam Wahba  |         22 | t        | -
+(32 rows)
+
+=== Q9 Prerequisite violations among current enrolments (FR-11; detective check) ===
+ student_id | full_name | section_id | code | detail 
+------------+-----------+------------+------+--------
+(0 rows)
+
+=== Q10 Elective credit progress including zero earned credits ===
+ student_id |   full_name   |         label         | minimum | earned | missing 
+------------+---------------+-----------------------+---------+--------+---------
+          1 | Ahmed Hassan  | Technical Electives   |     3.0 |    6.0 |       0
+          2 | Mona Ali      | Technical Electives   |     3.0 |      0 |     3.0
+          3 | Omar Said     | Advanced Topics       |     3.0 |      0 |     3.0
+          4 | Laila Nabil   | Technical Electives   |     3.0 |    3.0 |       0
+          5 | Youssef Kamal | Advanced Topics       |     3.0 |      0 |     3.0
+          6 | Salma Fathy   | Advanced Topics       |     3.0 |      0 |     3.0
+          7 | Karim Adel    | Advanced Topics       |     3.0 |      0 |     3.0
+          8 | Nour Ibrahim  | Advanced Topics       |     3.0 |      0 |     3.0
+          9 | Hana Mostafa  | Business Electives    |     3.0 |      0 |     3.0
+         10 | Tarek Samy    | Business Electives    |     3.0 |      0 |     3.0
+         13 | Reem Anwar    | Engineering Electives |     3.0 |      0 |     3.0
+         14 | Adham Zaki    | Engineering Electives |     3.0 |      0 |     3.0
+         17 | Jana Mahmoud  | Advanced Topics       |     3.0 |      0 |     3.0
+         18 | Seif Eldin    | Advanced Topics       |     3.0 |      0 |     3.0
+         19 | Malak Reda    | Advanced Topics       |     3.0 |      0 |     3.0
+         20 | Hossam Wahba  | Advanced Topics       |     3.0 |      0 |     3.0
+(16 rows)
+
+=== Q11 Selected course cancellation within the planning horizon (read-only) ===
+ student_id |   full_name   |   as_of    |  horizon   | baseline  | after_cancellation |     impact      
+------------+---------------+------------+------------+-----------+--------------------+-----------------
+          1 | Ahmed Hassan  | 2026-12-12 | 2027-06-15 | uncertain | uncertain          | uncertain
+          2 | Mona Ali      | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+          3 | Omar Said     | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+          4 | Laila Nabil   | 2026-12-12 | 2027-06-15 | uncertain | uncertain          | uncertain
+          5 | Youssef Kamal | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+          6 | Salma Fathy   | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+          7 | Karim Adel    | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+          8 | Nour Ibrahim  | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+          9 | Hana Mostafa  | 2026-12-12 | 2027-06-15 | uncertain | uncertain          | uncertain
+         10 | Tarek Samy    | 2026-12-12 | 2027-06-15 | uncertain | uncertain          | uncertain
+         13 | Reem Anwar    | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+         14 | Adham Zaki    | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+         17 | Jana Mahmoud  | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+         18 | Seif Eldin    | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+         19 | Malak Reda    | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+         20 | Hossam Wahba  | 2026-12-12 | 2027-06-15 | blocked   | blocked            | already blocked
+(16 rows)
+
+##### 04_tests.sql (core tests)
+SET
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ seq | test_id |                                                        purpose                                                         | result |                       expected                        |                                                        actual                                                         
+-----+---------+------------------------------------------------------------------------------------------------------------------------+--------+-------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------
+   1 | T01     | Schema has 24 domain tables                                                                                            | PASS   | 24                                                    | 24
+   2 | T02     | FK: student with unknown program rejected                                                                              | PASS   | ERR 23503%                                            | ERR 23503: insert or update on table "student" violates foreign key constraint "student_admission_curriculum_id_fkey"
+   3 | T03     | UNIQUE: duplicate student email rejected                                                                               | PASS   | ERR 23505%                                            | ERR 23505: duplicate key value violates unique constraint "student_email_key"
+   4 | T04     | CHECK: curriculum end before start rejected                                                                            | PASS   | ERR 23514%                                            | ERR 23514: new row for relation "curriculum_version" violates check constraint "ck_curriculum_dates"
+   5 | T05     | CHECK: non-positive credit hours rejected                                                                              | PASS   | ERR 23514%                                            | ERR 23514: new row for relation "course_version" violates check constraint "ck_course_version_credits"
+   6 | T06     | CHECK: invalid grade symbol rejected                                                                                   | PASS   | ERR 23514%                                            | ERR 23514: new row for relation "registration" violates check constraint "ck_registration_grade"
+   7 | T07     | CHECK: Completed registration without grade rejected                                                                   | PASS   | ERR 23514%                                            | ERR 23514: new row for relation "registration" violates check constraint "ck_registration_outcome"
+   8 | T08     | Self-prerequisite rejected                                                                                             | PASS   | ERR %                                                 | ERR P0001: A course version cannot be its own prerequisite
+   9 | T09     | Prerequisite cycle (CS101 <- CS401 <- ... <- CS101) rejected                                                           | PASS   | ERR P0001: Prerequisite graph cycle%                  | ERR P0001: Prerequisite graph cycle detected
+  10 | T10     | Cycle through an alternative group rejected                                                                            | PASS   | ERR P0001: Prerequisite graph cycle%                  | ERR P0001: Prerequisite graph cycle detected
+  11 | T11     | Admission outside curriculum intake fails                                                                              | PASS   | ERR P0001: Admission date%                            | ERR P0001: Admission date is outside the curriculum intake period
+  12 | T12     | An admission must reference a curriculum                                                                               | PASS   | ERR 23502%                                            | ERR 23502: null value in column "admission_curriculum_id" of relation "student" violates not-null constraint
+  13 | T13     | Student 4 still follows CS-2019                                                                                        | PASS   | CS-2019                                               | CS-2019
+  14 | T14     | Overlapping versions of the same course rejected                                                                       | PASS   | ERR P0001: Course version effective periods overlap%  | ERR P0001: Course version effective periods overlap for course_id 3
+  15 | T15     | Curriculum change does not alter old student requirements (student 1 still has 13 CS-2019 requirements)                | PASS   | 13                                                    | 13
+  16 | T16     | Only an explicitly approved version direction is accepted                                                              | PASS   | true,false                                            | true,false
+  17 | T17     | Admission curriculum cannot change                                                                                     | PASS   | ERR P0001: Admission curriculum%                      | ERR P0001: Admission curriculum and student identity are immutable
+  18 | T18     | Room double booking within a term rejected (serialized guard)                                                          | PASS   | ERR 23P01%                                            | ERR 23P01: Overlapping room or instructor reservation
+  19 | T19     | Same room/day/time in DIFFERENT terms allowed (seed has R101 Mon 09:00 in terms 4 and 5)                               | PASS   | 2                                                     | 2
+  20 | T20     | Room smaller than section capacity rejected                                                                            | PASS   | ERR P0001: Room capacity%                             | ERR P0001: Room capacity is below section capacity
+  21 | T21     | Raising section capacity above its room rejected                                                                       | PASS   | ERR P0001: Section capacity exceeds%                  | ERR P0001: Section capacity exceeds the capacity of one of its rooms
+  22 | T22     | Meeting before 07:00 rejected                                                                                          | PASS   | ERR 23514%                                            | ERR 23514: new row for relation "section_meeting" violates check constraint "ck_meeting_hours"
+  23 | T23     | Meeting shorter than 30 min rejected                                                                                   | PASS   | ERR 23514%                                            | ERR 23514: new row for relation "section_meeting" violates check constraint "ck_meeting_duration"
+  24 | T24     | Overlapping meetings inside one section rejected                                                                       | PASS   | ERR P0001: Section has overlapping meetings%          | ERR P0001: Section has overlapping meetings on Wednesday
+  25 | T25     | Instructor double-booking on assignment rejected                                                                       | PASS   | ERR P0001: Instructor has an overlapping%             | ERR P0001: Instructor has an overlapping section meeting
+  26 | T26     | Eligible student registers (student 17 -> CS302 sec, seats free)                                                       | PASS   | REGISTERED                                            | REGISTERED
+  27 | T27     | Idempotent retry: second identical request is ALREADY_REGISTERED, one row                                              | PASS   | REGISTERED,ALREADY_REGISTERED,rows=1                  | REGISTERED,ALREADY_REGISTERED,rows=1
+  28 | T28     | Missing mandatory prerequisite (student 3 -> CS302)                                                                    | PASS   | PREREQ_MISSING                                        | PREREQ_MISSING
+  29 | T29     | Unsatisfied alternative group (student 17 has CS201 but neither CS210 nor MATH201 -> CS202)                            | PASS   | ALT_PREREQ_GROUP_UNSATISFIED                          | ALT_PREREQ_GROUP_UNSATISFIED
+  30 | T30     | Satisfied alternative group (student 13 has MATH201 -> CS202)                                                          | PASS   | REGISTERED                                            | REGISTERED
+  31 | T31     | Minimum grade enforced: CS201 grade C satisfies CS202 min C (student 2 repeat blocked as already passed)               | PASS   | ALREADY_ENROLLED_OR_PASSED                            | ALREADY_ENROLLED_OR_PASSED
+  32 | T32     | Approved equivalency CS250=>CS301 satisfies prerequisite group of CS320 for student 4                                  | PASS   | true                                                  | true
+  33 | T33     | Rejected equivalency not used (STAT201 does NOT satisfy MATH201 for student 9)                                         | PASS   | false                                                 | false
+  34 | T34     | Pending equivalency not used (CS210 does NOT satisfy MATH201 for student 1)                                            | PASS   | false                                                 | false
+  35 | T35     | Concurrent co-requisite pair registered together (student 4: CS330+CS331 bundle)                                       | PASS   | REGISTERED,REGISTERED,rows=2                          | REGISTERED,REGISTERED,rows=2
+  36 | T36     | Co-requisite alone rejected and nothing persisted                                                                      | PASS   | COREQ_MISSING,rows=0                                  | COREQ_MISSING,rows=0
+  37 | T37     | Approved waiver exists only for its own student/course/term/type                                                       | PASS   | true,false,false,false,false                          | true,false,false,false,false
+  38 | T38     | Waiver is term-scoped (student 3 CS302 waiver valid term 4 only)                                                       | PASS   | true,false                                            | true,false
+  39 | T39     | Waived student 5 is enrolled in CS310 without CS201 (seed row passes trigger)                                          | PASS   | Enrolled                                              | Enrolled
+  40 | T40     | Waiver does not leak to another course (student 5 -> CS302 still blocked)                                              | PASS   | PREREQ_MISSING                                        | PREREQ_MISSING
+  41 | T41     | Rejected waiver gives no access (student 6 -> CS310)                                                                   | PASS   | PREREQ_MISSING                                        | PREREQ_MISSING
+  42 | T42     | Full section rejected (student 2 eligible but CS310 has 3/3)                                                           | PASS   | SECTION_FULL                                          | SECTION_FULL
+  43 | T43     | Only capacity seats sold: 3 sequential requests for a 2-seat section                                                   | PASS   | REGISTERED,REGISTERED,SECTION_FULL                    | REGISTERED,REGISTERED,SECTION_FULL
+  44 | T44     | Student timetable conflict rejected after moving a vacant candidate section                                            | PASS   | TIMETABLE_CONFLICT                                    | TIMETABLE_CONFLICT
+  45 | T45     | Retake after failure recorded as attempt 2 (student 2 CS301)                                                           | PASS   | 2                                                     | 2
+  46 | T46     | Retake after failed CS101 (student 8) and CS102 (student 7) are attempt 2                                              | PASS   | 2,2                                                   | 2,2
+  47 | T47     | Re-taking a passed course blocked (student 1 -> CS301 sec 2)                                                           | PASS   | ALREADY_ENROLLED_OR_PASSED                            | ALREADY_ENROLLED_OR_PASSED
+  48 | T48     | Suspended student cannot register                                                                                      | PASS   | STUDENT_NOT_ACTIVE                                    | STUDENT_NOT_ACTIVE
+  49 | T49     | Planned section inside the window is not open                                                                          | PASS   | SECTION_NOT_OPEN                                      | SECTION_NOT_OPEN
+  50 | T50     | Offering marked Unavailable blocks registration                                                                        | PASS   | OFFERING_UNAVAILABLE                                  | OFFERING_UNAVAILABLE
+  51 | T51     | Unknown section reported without crashing                                                                              | PASS   | REJECTED                                              | REJECTED
+  52 | T52     | Dropped registration can be re-added; attempt number unchanged                                                         | PASS   | REGISTERED,attempt=1                                  | REGISTERED,attempt=1
+  53 | T53     | Completed registration is immutable                                                                                    | PASS   | ERR P0001: Registration in terminal status Completed% | ERR P0001: Registration in terminal status Completed cannot change
+  54 | T54     | Invalid transition Enrolled -> Waitlisted rejected                                                                     | PASS   | ERR P0001: Invalid status transition%                 | ERR P0001: Invalid status transition Enrolled -> Waitlisted
+  55 | T55     | Instructor cannot approve an exception                                                                                 | PASS   | ERR P0001: Approver is not an active%                 | ERR P0001: Approver is not an active Registrar/ProgramCoordinator/Admin
+  56 | T56     | Suspended registrar cannot approve                                                                                     | PASS   | ERR P0001: Approver is not an active%                 | ERR P0001: Approver is not an active Registrar/ProgramCoordinator/Admin
+  57 | T57     | Program coordinator can approve with reason                                                                            | PASS   | OK                                                    | OK
+  58 | T58     | Approved exception without reason rejected                                                                             | PASS   | ERR P0001: Approved exceptions require a reason       | ERR P0001: Approved exceptions require a reason
+  59 | T59     | Audit trail written for exception changes                                                                              | PASS   | true                                                  | true
+  60 | T60     | Q2 finds student 2 missing CS210 with no scheduled section                                                             | PASS   | true                                                  | true
+  61 | T61     | Q1: hand-calculated students blocked from CS302                                                                        | PASS   | 3,5,6,7,8,9,10,14                                     | 3,5,6,7,8,9,10,14
+  62 | T62     | Valid seed has no missing prerequisites among current registrations                                                    | PASS   | 0                                                     | 0
+  63 | T63     | Seed: >=15 rows in every main table                                                                                    | PASS   | true                                                  | true
+  64 | T64     | Seat accounting view: CS310 section has 0 seats remaining                                                              | PASS   | 0                                                     | 0
+  65 | T65     | Minimum grade is enforced: student 2 earned C in CS201 -> satisfies min C, not min B                                   | PASS   | true,false                                            | true,false
+  66 | T66     | A failed attempt never satisfies a requirement (student 2 failed CS301; student 8 failed CS101 then passed the retake) | PASS   | false,true                                            | false,true
+  67 | T67     | Registration student cannot be changed (active Enrolled row)                                                           | PASS   | ERR P0001: Registration identity cannot change%       | ERR P0001: Registration identity cannot change; use an atomic drop and register
+  68 | T68     | A Completed (history) registration cannot be moved to another section                                                  | PASS   | ERR P0001: Registration identity cannot change%       | ERR P0001: Registration identity cannot change; use an atomic drop and register
+  69 | T69     | A Completed registration cannot be deleted (academic history)                                                          | PASS   | ERR P0001: Keep the registration%                     | ERR P0001: Keep the registration and record the corresponding outcome
+  70 | T70     | An enrolled attempt is preserved, with a status change used instead of deletion                                        | PASS   | ERR P0001: Keep the registration%                     | ERR P0001: Keep the registration and record the corresponding outcome
+(70 rows)
+
+ passed | failed | total |   completeness   
+--------+--------+-------+------------------
+     70 |      0 |    70 | all 70 tests ran
+(1 row)
+
+DO
+ROLLBACK
+RESET
+##### 05_roles_and_security.sql
+BEGIN
+psql:05_roles_and_security.sql:37: NOTICE:  05_roles_and_security.sql: configuring database "im_v6_phase5" as user "im_v6_runner"
+DO
+DO
+DO
+REVOKE
+REVOKE
+REVOKE
+DO
+GRANT
+DO
+ALTER FUNCTION
+ALTER FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+ALTER TABLE
+psql:05_roles_and_security.sql:190: NOTICE:  policy "p_registration_staff" for relation "registration" does not exist, skipping
+DROP POLICY
+psql:05_roles_and_security.sql:191: NOTICE:  policy "p_registration_instr_sel" for relation "registration" does not exist, skipping
+DROP POLICY
+psql:05_roles_and_security.sql:192: NOTICE:  policy "p_registration_instr_upd" for relation "registration" does not exist, skipping
+DROP POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE FUNCTION
+REVOKE
+psql:05_roles_and_security.sql:222: NOTICE:  trigger "trg_a_instructor_guard" for relation "registration" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+psql:05_roles_and_security.sql:303: NOTICE:  05_roles_and_security.sql: self-verification passed (19 checks) in database "im_v6_phase5"; committing.
+DO
+COMMIT
+##### 06_role_tests.sql (permission tests)
+SET
+RESET
+DO
+psql:06_role_tests.sql:51: NOTICE:  preflight ok: session_user=im_v6_runner, superuser=t, server 18.6
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ rec 
+-----
+ 
+(1 row)
+
+ seq | test_id |                                                                 purpose                                                                  | result |                                                                      expected                                                                      |                                                                       actual                                                                       | failure_detail 
+-----+---------+------------------------------------------------------------------------------------------------------------------------------------------+--------+----------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------+----------------
+   1 | R01     | Six job-function roles exist and cannot log in                                                                                           | PASS   | 6                                                                                                                                                  | 6                                                                                                                                                  | 
+   2 | R02     | PUBLIC has no privileges on any table                                                                                                    | PASS   | 0                                                                                                                                                  | 0                                                                                                                                                  | 
+   3 | R03     | RLS enabled on registration                                                                                                              | PASS   | true                                                                                                                                               | true                                                                                                                                               | 
+   4 | R10     | report: may read term enrollment aggregates                                                                                              | PASS   | 7                                                                                                                                                  | 7                                                                                                                                                  | 
+   5 | R11     | report: may NOT read student e-mail                                                                                                      | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+   6 | R12     | report: may NOT read audit_log                                                                                                           | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+   7 | R13     | report: may NOT write                                                                                                                    | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+   8 | R14     | report: may not read individual grades                                                                                                   | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+   9 | R20     | instructor (i3, assigned to sections 12,17,21,23): sees registrations of own sections only (none exist yet for 23)                       | PASS   | 12,17,21                                                                                                                                           | 12,17,21                                                                                                                                           | 
+  10 | R21     | instructor with no app.user_email sees nothing                                                                                           | PASS   | 0                                                                                                                                                  | 0                                                                                                                                                  | 
+  11 | R22     | instructor may grade own section (student 4, section 17)                                                                                 | PASS   | rows=1                                                                                                                                             | rows=1                                                                                                                                             | 
+  12 | R23     | instructor may NOT grade a section that is not theirs (RLS hides row)                                                                    | PASS   | rows=0                                                                                                                                             | rows=0                                                                                                                                             | 
+  13 | R24     | instructor may NOT change registration student/section columns                                                                           | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  14 | R25     | instructor may NOT read student e-mail                                                                                                   | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  15 | R26     | instructor may NOT create exceptions                                                                                                     | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  16 | R30     | advisor may request an exception (status defaults to Pending)                                                                            | PASS   | rows=1                                                                                                                                             | rows=1                                                                                                                                             | 
+  17 | R31     | advisor may NOT insert an already-Approved exception                                                                                     | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  18 | R32     | advisor may NOT update/approve exceptions                                                                                                | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  19 | R33     | advisor may NOT register students                                                                                                        | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  20 | R34     | advisor sees user name/role but not account e-mail                                                                                       | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  21 | R40     | registrar registers an eligible student through fn_register                                                                              | PASS   | REGISTERED                                                                                                                                         | REGISTERED                                                                                                                                         | 
+  22 | R41     | registrar request still obeys business rules (missing prerequisite)                                                                      | PASS   | PREREQ_MISSING                                                                                                                                     | PREREQ_MISSING                                                                                                                                     | 
+  23 | R42     | registrar may NOT delete registrations (history preserved)                                                                               | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  24 | R43     | registrar may NOT read audit_log                                                                                                         | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  25 | R44     | registrar may NOT edit catalog rules                                                                                                     | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  26 | R45     | registrar may decide an exception (approver id must still be an eligible user)                                                           | PASS   | rows=1                                                                                                                                             | rows=1                                                                                                                                             | 
+  27 | R46     | registrar naming an instructor-role user as approver is still blocked by trigger                                                         | PASS   | ERR P0001                                                                                                                                          | ERR P0001                                                                                                                                          | 
+  28 | R47     | registrar may NOT rewrite student_id on an existing registration                                                                         | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  29 | R48     | registrar may NOT rewrite section_id on an existing registration                                                                         | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  30 | R50     | coordinator may add a course                                                                                                             | PASS   | rows=1                                                                                                                                             | rows=1                                                                                                                                             | 
+  31 | R51     | coordinator may NOT delete students                                                                                                      | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  32 | R52     | coordinator may NOT write registrations                                                                                                  | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  33 | R53     | coordinator may approve an exception                                                                                                     | PASS   | rows=1                                                                                                                                             | rows=1                                                                                                                                             | 
+  34 | R60     | admin may read the audit trail                                                                                                           | PASS   | true                                                                                                                                               | true                                                                                                                                               | 
+  35 | R64     | audit_log is append-only even for admin (no UPDATE)                                                                                      | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  36 | R65     | audit_log is append-only even for admin (no DELETE)                                                                                      | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  37 | R61     | trigger-written audit row survives a low-privilege caller (definer trigger)                                                              | PASS   | true                                                                                                                                               | true                                                                                                                                               | 
+  38 | R62     | PUBLIC cannot execute fn_register                                                                                                        | PASS   | false                                                                                                                                              | false                                                                                                                                              | 
+  39 | R63     | All trigger functions except the instructor guard are SECURITY DEFINER with pinned search_path                                           | PASS   | 0                                                                                                                                                  | 0                                                                                                                                                  | 
+  40 | R63b    | The instructor guard is the one deliberate SECURITY INVOKER trigger function (it needs the caller identity) and has a pinned search_path | PASS   | false,true                                                                                                                                         | false,true                                                                                                                                         | 
+  41 | R70     | registrar can NOT change the student of a registration (privilege)                                                                       | PASS   | BLOCKED 42501                                                                                                                                      | BLOCKED 42501                                                                                                                                      | 
+  42 | R71     | registrar can NOT change the section of an active registration (privilege)                                                               | PASS   | BLOCKED 42501                                                                                                                                      | BLOCKED 42501                                                                                                                                      | 
+  43 | R72     | registrar can NOT rewrite a Completed transcript row (privilege)                                                                         | PASS   | BLOCKED 42501                                                                                                                                      | BLOCKED 42501                                                                                                                                      | 
+  44 | R73     | Admin cannot rewrite the registration identity (student_change)                                                                          | PASS   | BLOCKED 42501                                                                                                                                      | BLOCKED 42501                                                                                                                                      | 
+  45 | R74     | Admin cannot rewrite the registration identity (to_full)                                                                                 | PASS   | BLOCKED 42501                                                                                                                                      | BLOCKED 42501                                                                                                                                      | 
+  46 | R75     | Admin cannot rewrite the registration identity (to_unmet_prereq)                                                                         | PASS   | BLOCKED 42501                                                                                                                                      | BLOCKED 42501                                                                                                                                      | 
+  47 | R76     | Admin cannot rewrite the registration identity (to_conflict)                                                                             | PASS   | BLOCKED 42501                                                                                                                                      | BLOCKED 42501                                                                                                                                      | 
+  48 | R77     | owner/superuser session: a Completed row cannot be moved to another section                                                              | PASS   | BLOCKED P0001 REGISTRATION_IDENTITY_IMMUTABLE                                                                                                      | BLOCKED P0001 REGISTRATION_IDENTITY_IMMUTABLE                                                                                                      | 
+  49 | R78     | owner/superuser session: a Completed row cannot be given to another student                                                              | PASS   | BLOCKED P0001 REGISTRATION_IDENTITY_IMMUTABLE                                                                                                      | BLOCKED P0001 REGISTRATION_IDENTITY_IMMUTABLE                                                                                                      | 
+  50 | R79     | Admin cannot rewrite the registration identity (dropped_section)                                                                         | PASS   | BLOCKED 42501                                                                                                                                      | BLOCKED 42501                                                                                                                                      | 
+  51 | R80     | Admin cannot rewrite the registration identity (legit_move)                                                                              | PASS   | BLOCKED 42501                                                                                                                                      | BLOCKED 42501                                                                                                                                      | 
+  52 | R81     | registrar legitimate work still allowed: grade one registration, drop another                                                            | PASS   | ALLOWED                                                                                                                                            | ALLOWED                                                                                                                                            | 
+  53 | R82     | registrar transfer = drop + fn_register of the other section still works                                                                 | PASS   | ALLOWED                                                                                                                                            | ALLOWED                                                                                                                                            | 
+  54 | R83     | registrar can NOT insert a registration directly (e.g. a Completed grade row); only fn_register creates them                             | PASS   | BLOCKED 42501                                                                                                                                      | BLOCKED 42501                                                                                                                                      | 
+  55 | R84     | Registrar cannot change admission curriculum                                                                                             | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  56 | R85     | registrar can still update a student's academic status                                                                                   | PASS   | rows=1                                                                                                                                             | rows=1                                                                                                                                             | 
+  57 | R86     | Reporting role cannot read individual exceptions                                                                                         | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  58 | R87     | Admin lacks TRUNCATE privilege on Registration                                                                                           | PASS   | false                                                                                                                                              | false                                                                                                                                              | 
+  59 | R88     | instructor may NOT withdraw a student (only Enrolled -> Completed with a grade)                                                          | PASS   | ERR P0001                                                                                                                                          | ERR P0001                                                                                                                                          | 
+  60 | R89     | instructor may NOT drop a student                                                                                                        | PASS   | ERR P0001                                                                                                                                          | ERR P0001                                                                                                                                          | 
+  61 | R90     | instructor may NOT complete without a grade                                                                                              | PASS   | ERR 23514                                                                                                                                          | ERR 23514                                                                                                                                          | 
+  62 | R91     | admin may NOT delete a Completed (history) registration                                                                                  | PASS   | ERR 42501                                                                                                                                          | ERR 42501                                                                                                                                          | 
+  63 | R92     | registrar may still grade and withdraw (official outcomes): Enrolled -> Withdrawn                                                        | PASS   | rows=1                                                                                                                                             | rows=1                                                                                                                                             | 
+  64 | R93     | RLS policies on registration have exactly the intended names, commands and roles                                                         | PASS   | p_registration_instr_sel:r:r_instructor|p_registration_instr_upd:w:r_instructor|p_registration_staff:*:r_admin,r_advisor,r_coordinator,r_registrar | p_registration_instr_sel:r:r_instructor|p_registration_instr_upd:w:r_instructor|p_registration_staff:*:r_admin,r_advisor,r_coordinator,r_registrar | 
+  65 | R94     | instructor policies filter on app.user_email (USING, and WITH CHECK for UPDATE); the staff policy is unrestricted                        | PASS   | true,true,true                                                                                                                                     | true,true,true                                                                                                                                     | 
+  66 | R95     | staff roles registrar and advisor see ALL registrations through the staff policy                                                         | PASS   | 70,70                                                                                                                                              | 70,70                                                                                                                                              | 
+  67 | R96     | instructors are isolated from each other: i3 sees none of section 14 (taught by i1), i1 sees its 3 enrolments                            | PASS   | 0,3                                                                                                                                                | 0,3                                                                                                                                                | 
+  68 | R97     | no group role can bypass row-level security or the privilege system (no BYPASSRLS, SUPERUSER, CREATEROLE, CREATEDB, REPLICATION, LOGIN)  | PASS   | 0                                                                                                                                                  | 0                                                                                                                                                  | 
+(68 rows)
+
+ passed | failed | total |   completeness   
+--------+--------+-------+------------------
+     68 |      0 |    68 | all 68 tests ran
+(1 row)
+
+DO
+ROLLBACK
+RESET
+RESET
+RESET
+##### 07_normalization_demo.sql
+SET
+=== N1 Student 1 / CS330 timetable worksheet tuple comparison ===
+ missing | extra 
+---------+-------
+       0 |     0
+(1 row)
+
+=== N2 Independent worksheet facts for CS201 in the two CS editions ===
+ missing | extra 
+---------+-------
+       0 |     0
+(1 row)
+
+##### done. Native acceptance and concurrency checks are run separately.

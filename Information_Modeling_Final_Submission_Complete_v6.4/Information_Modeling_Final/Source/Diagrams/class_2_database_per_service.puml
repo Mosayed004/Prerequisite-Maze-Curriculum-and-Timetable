@@ -1,0 +1,57 @@
+@startuml class_2_database_per_service
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide empty members
+class RegistrationService {
+ +registerBundle(studentId, sectionIds, key): Result
+}
+class RegistrationRepository {
+ +historyOf(studentId)
+ +save(registration)
+}
+class Registration <<domain record>> {
+ registrationId
+ studentId
+ sectionId
+ registrationDate
+ status
+ finalGrade
+ outcomeDate
+}
+class SectionControl <<REG internal>> {
+ sectionId
+ revision
+ effectiveCapacity
+ state
+ +pause()
+ +apply(revision)
+}
+class StudentCoordination <<REG internal>> {
+ studentId
+ +lock()
+}
+class RequestResult <<REG internal>> {
+ callerAndKey
+ requestHash
+ response
+}
+class Outbox <<REG internal>> {
+ +add(event)
+}
+class OwnerClients {
+ +getStudent()
+ +getRules()
+ +getWaivers()
+ +getSchedule()
+}
+RegistrationService --> RegistrationRepository
+RegistrationRepository --> Registration
+RegistrationService --> SectionControl : lock
+RegistrationService --> StudentCoordination : lock
+RegistrationService --> RequestResult : reserve / replay
+RegistrationService --> Outbox
+RegistrationService ..> OwnerClients : request / response
+note bottom of Registration : Student and section IDs\nreference SCS and SCH logically.
+@enduml

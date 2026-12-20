@@ -1,0 +1,31 @@
+@startuml class_5_state_registration
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide empty members
+class Registration <<proposed context>> {
+ -state: RegistrationState
+ +moveTo(target)
+}
+abstract class RegistrationState {
+ +name
+ +canMoveTo(target): boolean
+}
+class Enrolled
+class Waitlisted
+class Dropped
+class Withdrawn
+class Completed
+class Incomplete
+class Cancelled
+Registration --> "1" RegistrationState : current
+RegistrationState <|-- Enrolled
+RegistrationState <|-- Waitlisted
+RegistrationState <|-- Dropped
+RegistrationState <|-- Withdrawn
+RegistrationState <|-- Completed
+RegistrationState <|-- Incomplete
+RegistrationState <|-- Cancelled
+note bottom of RegistrationState : Terminal: Completed, Withdrawn, Cancelled.\nState classes express permitted transitions;\nacademic and capacity guards still apply.
+@enduml

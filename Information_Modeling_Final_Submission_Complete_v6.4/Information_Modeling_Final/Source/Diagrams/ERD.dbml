@@ -1,0 +1,369 @@
+Project academic_management_v6 {
+  database_type: "PostgreSQL"
+  Note: "V6 physical base tables. PostgreSQL base tables, indexes and checks. Trigger functions and views are defined in Database/01_schema.sql."
+}
+
+Table academic_program {
+  program_id integer [pk, not null, increment]
+  program_name varchar(150) [not null]
+  degree_type varchar(50) [not null]
+  department varchar(120) [not null]
+  indexes {
+    (program_name, degree_type, department) [unique, name: 'uq_academic_program']
+  }
+}
+
+Table curriculum_version {
+  curriculum_version_id integer [pk, not null, increment]
+  program_id integer [not null]
+  version_name varchar(80) [not null]
+  effective_start_date date [not null]
+  effective_end_date date
+  indexes {
+    (program_id) [name: 'ix_curriculum_program']
+    (program_id, version_name) [unique, name: 'uq_curriculum_version']
+  }
+  checks {
+    `((effective_end_date IS NULL) OR (effective_end_date >= effective_start_date))` [name: 'ck_curriculum_dates']
+  }
+}
+
+Table student {
+  student_id bigint [pk, not null, increment]
+  admission_curriculum_id integer [not null]
+  full_name varchar(150) [not null]
+  email varchar(255) [not null]
+  admission_date date [not null]
+  academic_status varchar(30) [not null, default: `'Active'::character varying`]
+  indexes {
+    (admission_curriculum_id) [name: 'ix_student_admission_curriculum']
+    (email) [unique, name: 'student_email_key']
+  }
+  checks {
+    `((academic_status)::text = ANY ((ARRAY['Active'::character varying, 'Suspended'::character varying, 'Graduated'::character varying, 'Withdrawn'::character varying, 'On Leave'::character varying])::text[]))` [name: 'ck_student_status']
+  }
+}
+
+Table curriculum_requirement {
+  requirement_id integer [pk, not null, increment]
+  curriculum_version_id integer [not null]
+  course_version_id integer [not null]
+  requirement_category varchar(30) [not null]
+  indexes {
+    (course_version_id) [name: 'ix_requirement_course_version']
+    (curriculum_version_id, course_version_id) [unique, name: 'uq_curriculum_course_version']
+  }
+  checks {
+    `((requirement_category)::text = ANY ((ARRAY['Core'::character varying, 'Elective'::character varying, 'General'::character varying, 'Major'::character varying, 'Free Elective'::character varying])::text[]))` [name: 'ck_requirement_category']
+  }
+}
+
+Table program_elective_category {
+  elective_category_id integer [pk, not null, increment]
+  curriculum_version_id integer [not null]
+  category_name varchar(120) [not null]
+  minimum_required_credits numeric(5,1) [not null]
+  indexes {
+    (curriculum_version_id, category_name) [unique, name: 'uq_curriculum_elective_category']
+  }
+  checks {
+    `(minimum_required_credits >= (0)::numeric)` [name: 'ck_elective_credits']
+  }
+}
+
+Table elective_category_course {
+  elective_category_course_id integer [pk, not null, increment]
+  elective_category_id integer [not null]
+  course_version_id integer [not null]
+  indexes {
+    (elective_category_id, course_version_id) [unique, name: 'uq_elective_category_course']
+  }
+}
+
+Table course {
+  course_id integer [pk, not null, increment]
+  course_code varchar(20) [not null]
+  indexes {
+    (course_code) [unique, name: 'course_course_code_key']
+  }
+}
+
+Table course_version {
+  course_version_id integer [pk, not null, increment]
+  course_id integer [not null]
+  version_label varchar(30) [not null]
+  course_title varchar(160) [not null]
+  credit_hours numeric(4,1) [not null]
+  course_description text
+  effective_start_date date [not null]
+  effective_end_date date
+  version_status varchar(30) [not null, default: `'Approved'::character varying`]
+  indexes {
+    (course_id, version_label) [unique, name: 'uq_course_version_label']
+  }
+  checks {
+    `(credit_hours > (0)::numeric)` [name: 'ck_course_version_credits']
+    `((effective_end_date IS NULL) OR (effective_end_date >= effective_start_date))` [name: 'ck_course_version_dates']
+    `((version_status)::text = ANY ((ARRAY['Draft'::character varying, 'Approved'::character varying, 'Retired'::character varying])::text[]))` [name: 'ck_course_version_status']
+  }
+}
+
+Table course_prerequisite {
+  prerequisite_id integer [pk, not null, increment]
+  target_course_version_id integer [not null]
+  required_course_version_id integer [not null]
+  minimum_required_grade varchar(5)
+  indexes {
+    (target_course_version_id) [name: 'ix_prerequisite_target']
+    (target_course_version_id, required_course_version_id) [unique, name: 'uq_course_prerequisite']
+  }
+  checks {
+    `((minimum_required_grade IS NULL) OR ((minimum_required_grade)::text = ANY ((ARRAY['A'::character varying, 'A-'::character varying, 'B+'::character varying, 'B'::character varying, 'B-'::character varying, 'C+'::character varying, 'C'::character varying, 'C-'::character varying, 'D+'::character varying, 'D'::character varying, 'P'::character varying])::text[])))` [name: 'ck_prerequisite_grade']
+    `(target_course_version_id <> required_course_version_id)` [name: 'ck_prerequisite_not_self']
+  }
+}
+
+Table prerequisite_alternative_group {
+  alternative_group_id integer [pk, not null, increment]
+  target_course_version_id integer [not null]
+  group_description varchar(250) [not null]
+  indexes {
+    (target_course_version_id) [name: 'ix_alternative_group_target']
+  }
+}
+
+Table prerequisite_alternative {
+  alternative_id integer [pk, not null, increment]
+  alternative_group_id integer [not null]
+  required_course_version_id integer [not null]
+  indexes {
+    (alternative_group_id, required_course_version_id) [unique, name: 'uq_prerequisite_alternative']
+  }
+}
+
+Table course_corequisite {
+  corequisite_id integer [pk, not null, increment]
+  course_version_id integer [not null]
+  corequisite_course_version_id integer [not null]
+  indexes {
+    (course_version_id, corequisite_course_version_id) [unique, name: 'uq_course_corequisite']
+  }
+  checks {
+    `(course_version_id <> corequisite_course_version_id)` [name: 'ck_corequisite_not_self']
+  }
+}
+
+Table course_equivalency {
+  equivalency_id integer [pk, not null, increment]
+  source_course_version_id integer [not null]
+  satisfies_course_version_id integer [not null]
+  approval_status varchar(30) [not null, default: `'Pending'::character varying`]
+  approval_date date
+  indexes {
+    (source_course_version_id, satisfies_course_version_id) [unique, name: 'uq_course_equivalency']
+  }
+  checks {
+    `(((approval_status)::text <> 'Approved'::text) OR (approval_date IS NOT NULL))` [name: 'ck_equivalency_approval']
+    `(source_course_version_id <> satisfies_course_version_id)` [name: 'ck_equivalency_not_self']
+    `((approval_status)::text = ANY ((ARRAY['Pending'::character varying, 'Approved'::character varying, 'Rejected'::character varying])::text[]))` [name: 'ck_equivalency_status']
+  }
+}
+
+Table academic_term {
+  term_id integer [pk, not null, increment]
+  academic_year varchar(9) [not null]
+  term_name varchar(40) [not null]
+  start_date date [not null]
+  end_date date [not null]
+  registration_opens_on date [not null]
+  registration_closes_on date [not null]
+  indexes {
+    (academic_year, term_name) [unique, name: 'uq_academic_term']
+  }
+  checks {
+    `(end_date >= start_date)` [name: 'ck_academic_term_dates']
+    `((registration_opens_on < registration_closes_on) AND (registration_closes_on <= end_date))` [name: 'ck_term_registration_window']
+  }
+}
+
+Table course_section {
+  section_id bigint [pk, not null, increment]
+  course_version_id integer [not null]
+  term_id integer [not null]
+  section_number varchar(20) [not null]
+  capacity integer [not null]
+  section_status varchar(30) [not null, default: `'Planned'::character varying`]
+  indexes {
+    (term_id, section_status) [name: 'ix_section_term_status']
+    (course_version_id, term_id, section_number) [unique, name: 'uq_course_section']
+  }
+  checks {
+    `(capacity > 0)` [name: 'ck_section_capacity']
+    `((section_status)::text = ANY ((ARRAY['Planned'::character varying, 'Open'::character varying, 'Closed'::character varying, 'Cancelled'::character varying])::text[]))` [name: 'ck_section_status']
+  }
+}
+
+Table classroom {
+  classroom_id integer [pk, not null, increment]
+  building varchar(100) [not null]
+  room_number varchar(30) [not null]
+  capacity integer [not null]
+  indexes {
+    (building, room_number) [unique, name: 'uq_classroom']
+  }
+  checks {
+    `(capacity > 0)` [name: 'ck_classroom_capacity']
+  }
+}
+
+Table section_meeting {
+  meeting_id bigint [pk, not null, increment]
+  section_id bigint [not null]
+  classroom_id integer [not null]
+  day_of_week varchar(12) [not null]
+  start_time time [not null]
+  end_time time [not null]
+  indexes {
+    (section_id, day_of_week) [name: 'ix_meeting_section_day']
+    (section_id, day_of_week, start_time) [unique, name: 'uq_meeting_start']
+  }
+  checks {
+    `((day_of_week)::text = ANY ((ARRAY['Monday'::character varying, 'Tuesday'::character varying, 'Wednesday'::character varying, 'Thursday'::character varying, 'Friday'::character varying, 'Saturday'::character varying, 'Sunday'::character varying])::text[]))` [name: 'ck_meeting_day']
+    `(((end_time - start_time) >= '00:30:00'::interval) AND ((end_time - start_time) <= '04:00:00'::interval))` [name: 'ck_meeting_duration']
+    `((start_time >= '07:00:00'::time without time zone) AND (end_time <= '22:00:00'::time without time zone))` [name: 'ck_meeting_hours']
+  }
+}
+
+Table instructor {
+  instructor_id integer [pk, not null, increment]
+  full_name varchar(150) [not null]
+  email varchar(255) [not null]
+  department varchar(120) [not null]
+  indexes {
+    (email) [unique, name: 'instructor_email_key']
+  }
+}
+
+Table section_instructor_assignment {
+  assignment_id bigint [pk, not null, increment]
+  section_id bigint [not null]
+  instructor_id integer [not null]
+  teaching_role varchar(50) [not null]
+  indexes {
+    (instructor_id) [name: 'ix_instructor_assignment_instructor']
+    (section_id, instructor_id) [unique, name: 'uq_section_instructor']
+  }
+}
+
+Table course_offering_availability {
+  availability_id integer [pk, not null, increment]
+  course_version_id integer [not null]
+  term_id integer [not null]
+  availability_status varchar(30) [not null]
+  indexes {
+    (term_id, availability_status) [name: 'ix_availability_term_status']
+    (course_version_id, term_id) [unique, name: 'uq_course_term_availability']
+  }
+  checks {
+    `((availability_status)::text = ANY ((ARRAY['Planned'::character varying, 'Available'::character varying, 'Unavailable'::character varying, 'Cancelled'::character varying])::text[]))` [name: 'ck_availability_status']
+  }
+}
+
+Table registration {
+  registration_id bigint [pk, not null, increment]
+  student_id bigint [not null]
+  section_id bigint [not null]
+  registration_date date [not null, default: `CURRENT_DATE`]
+  registration_status varchar(30) [not null, default: `'Enrolled'::character varying`]
+  final_grade varchar(5)
+  outcome_date date
+  indexes {
+    (section_id, registration_status) [name: 'ix_registration_section_status']
+    (student_id, registration_status) [name: 'ix_registration_student_status']
+    (student_id, section_id) [unique, name: 'uq_student_section']
+  }
+  checks {
+    `((final_grade IS NULL) OR ((final_grade)::text = ANY ((ARRAY['A'::character varying, 'A-'::character varying, 'B+'::character varying, 'B'::character varying, 'B-'::character varying, 'C+'::character varying, 'C'::character varying, 'C-'::character varying, 'D+'::character varying, 'D'::character varying, 'F'::character varying, 'P'::character varying, 'NP'::character varying])::text[])))` [name: 'ck_registration_grade']
+    `((((registration_status)::text = 'Completed'::text) AND (final_grade IS NOT NULL) AND (outcome_date IS NOT NULL)) OR (((registration_status)::text <> 'Completed'::text) AND (final_grade IS NULL) AND (outcome_date IS NULL)))` [name: 'ck_registration_outcome']
+    `((registration_status)::text = ANY ((ARRAY['Enrolled'::character varying, 'Waitlisted'::character varying, 'Dropped'::character varying, 'Withdrawn'::character varying, 'Incomplete'::character varying, 'Completed'::character varying, 'Cancelled'::character varying])::text[]))` [name: 'ck_registration_status']
+  }
+}
+
+Table academic_user {
+  academic_user_id bigint [pk, not null, increment]
+  full_name varchar(150) [not null]
+  email varchar(255) [not null]
+  user_role varchar(40) [not null]
+  account_status varchar(30) [not null, default: `'Active'::character varying`]
+  indexes {
+    (email) [unique, name: 'academic_user_email_key']
+  }
+  checks {
+    `((user_role)::text = ANY ((ARRAY['Admin'::character varying, 'Registrar'::character varying, 'ProgramCoordinator'::character varying, 'Instructor'::character varying, 'Advisor'::character varying])::text[]))` [name: 'ck_academic_user_role']
+    `((account_status)::text = ANY ((ARRAY['Active'::character varying, 'Suspended'::character varying, 'Disabled'::character varying])::text[]))` [name: 'ck_academic_user_status']
+  }
+}
+
+Table academic_exception {
+  exception_id bigint [pk, not null, increment]
+  student_id bigint [not null]
+  course_version_id integer [not null]
+  exception_type varchar(40) [not null]
+  term_id integer
+  approval_status varchar(30) [not null, default: `'Pending'::character varying`]
+  approved_by_user_id bigint
+  approval_date date
+  reason text
+  checks {
+    `((((approval_status)::text = 'Approved'::text) AND (approved_by_user_id IS NOT NULL) AND (approval_date IS NOT NULL)) OR ((approval_status)::text <> 'Approved'::text))` [name: 'ck_exception_approval_details']
+    `((approval_status)::text = ANY ((ARRAY['Pending'::character varying, 'Approved'::character varying, 'Rejected'::character varying])::text[]))` [name: 'ck_exception_status']
+    `((exception_type)::text = ANY ((ARRAY['Prerequisite Waiver'::character varying, 'Corequisite Waiver'::character varying])::text[]))` [name: 'ck_exception_type']
+  }
+}
+
+Table audit_log {
+  audit_id bigint [pk, not null, increment]
+  changed_by varchar(100) [not null, default: `CURRENT_USER`]
+  changed_at timestamptz [not null, default: `now()`]
+  old_data jsonb
+  new_data jsonb
+  Note: 'Whole historical source snapshots. Derived table name, subject and action appear in v_audit_details; no live foreign key.'
+  checks {
+    `((new_data IS NULL) OR ((jsonb_typeof(new_data) = 'object'::text) AND (((new_data ? 'registration_id'::text) AND (NOT (new_data ? 'exception_id'::text)) AND (jsonb_typeof((new_data -> 'registration_id'::text)) = 'number'::text)) OR ((new_data ? 'exception_id'::text) AND (NOT (new_data ? 'registration_id'::text)) AND (jsonb_typeof((new_data -> 'exception_id'::text)) = 'number'::text)))))` [name: 'ck_audit_new_subject']
+    `((old_data IS NULL) OR ((jsonb_typeof(old_data) = 'object'::text) AND (((old_data ? 'registration_id'::text) AND (NOT (old_data ? 'exception_id'::text)) AND (jsonb_typeof((old_data -> 'registration_id'::text)) = 'number'::text)) OR ((old_data ? 'exception_id'::text) AND (NOT (old_data ? 'registration_id'::text)) AND (jsonb_typeof((old_data -> 'exception_id'::text)) = 'number'::text)))))` [name: 'ck_audit_old_subject']
+    `((old_data IS NULL) OR (new_data IS NULL) OR ((NOT ((old_data -> 'registration_id'::text) IS DISTINCT FROM (new_data -> 'registration_id'::text))) AND (NOT ((old_data -> 'exception_id'::text) IS DISTINCT FROM (new_data -> 'exception_id'::text)))))` [name: 'ck_audit_same_subject']
+    `((old_data IS NOT NULL) OR (new_data IS NOT NULL))` [name: 'ck_audit_snapshot_present']
+  }
+}
+
+Ref academic_exception_approved_by_user_id_fkey: academic_exception.approved_by_user_id > academic_user.academic_user_id [update: cascade, delete: restrict]
+Ref academic_exception_course_version_id_fkey: academic_exception.course_version_id > course_version.course_version_id [update: cascade, delete: restrict]
+Ref academic_exception_student_id_fkey: academic_exception.student_id > student.student_id [update: cascade, delete: restrict]
+Ref academic_exception_term_id_fkey: academic_exception.term_id > academic_term.term_id [update: cascade, delete: restrict]
+Ref course_corequisite_corequisite_course_version_id_fkey: course_corequisite.corequisite_course_version_id > course_version.course_version_id [update: cascade, delete: restrict]
+Ref course_corequisite_course_version_id_fkey: course_corequisite.course_version_id > course_version.course_version_id [update: cascade, delete: cascade]
+Ref course_equivalency_satisfies_course_version_id_fkey: course_equivalency.satisfies_course_version_id > course_version.course_version_id [update: cascade, delete: restrict]
+Ref course_equivalency_source_course_version_id_fkey: course_equivalency.source_course_version_id > course_version.course_version_id [update: cascade, delete: restrict]
+Ref course_offering_availability_course_version_id_fkey: course_offering_availability.course_version_id > course_version.course_version_id [update: cascade, delete: cascade]
+Ref course_offering_availability_term_id_fkey: course_offering_availability.term_id > academic_term.term_id [update: cascade, delete: cascade]
+Ref course_prerequisite_required_course_version_id_fkey: course_prerequisite.required_course_version_id > course_version.course_version_id [update: cascade, delete: restrict]
+Ref course_prerequisite_target_course_version_id_fkey: course_prerequisite.target_course_version_id > course_version.course_version_id [update: cascade, delete: cascade]
+Ref course_section_course_version_id_fkey: course_section.course_version_id > course_version.course_version_id [update: cascade, delete: restrict]
+Ref course_section_term_id_fkey: course_section.term_id > academic_term.term_id [update: cascade, delete: restrict]
+Ref course_version_course_id_fkey: course_version.course_id > course.course_id [update: cascade, delete: restrict]
+Ref curriculum_requirement_course_version_id_fkey: curriculum_requirement.course_version_id > course_version.course_version_id [update: cascade, delete: restrict]
+Ref curriculum_requirement_curriculum_version_id_fkey: curriculum_requirement.curriculum_version_id > curriculum_version.curriculum_version_id [update: cascade, delete: cascade]
+Ref curriculum_version_program_id_fkey: curriculum_version.program_id > academic_program.program_id [delete: restrict]
+Ref elective_category_course_course_version_id_fkey: elective_category_course.course_version_id > course_version.course_version_id [update: cascade, delete: restrict]
+Ref elective_category_course_elective_category_id_fkey: elective_category_course.elective_category_id > program_elective_category.elective_category_id [update: cascade, delete: cascade]
+Ref prerequisite_alternative_alternative_group_id_fkey: prerequisite_alternative.alternative_group_id > prerequisite_alternative_group.alternative_group_id [update: cascade, delete: cascade]
+Ref prerequisite_alternative_required_course_version_id_fkey: prerequisite_alternative.required_course_version_id > course_version.course_version_id [update: cascade, delete: restrict]
+Ref prerequisite_alternative_group_target_course_version_id_fkey: prerequisite_alternative_group.target_course_version_id > course_version.course_version_id [update: cascade, delete: cascade]
+Ref program_elective_category_curriculum_version_id_fkey: program_elective_category.curriculum_version_id > curriculum_version.curriculum_version_id [update: cascade, delete: cascade]
+Ref registration_section_id_fkey: registration.section_id > course_section.section_id [update: cascade, delete: restrict]
+Ref registration_student_id_fkey: registration.student_id > student.student_id [update: cascade, delete: restrict]
+Ref section_instructor_assignment_instructor_id_fkey: section_instructor_assignment.instructor_id > instructor.instructor_id [update: cascade, delete: restrict]
+Ref section_instructor_assignment_section_id_fkey: section_instructor_assignment.section_id > course_section.section_id [update: cascade, delete: cascade]
+Ref section_meeting_classroom_id_fkey: section_meeting.classroom_id > classroom.classroom_id [delete: restrict]
+Ref section_meeting_section_id_fkey: section_meeting.section_id > course_section.section_id [delete: cascade]
+Ref student_admission_curriculum_id_fkey: student.admission_curriculum_id > curriculum_version.curriculum_version_id [delete: restrict]

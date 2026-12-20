@@ -1,0 +1,24 @@
+SET
+Pager usage is off.
+CREATE FUNCTION
+CREATE FUNCTION
+           scenario           |    role     |                                                  outcome                                                  
+------------------------------+-------------+-----------------------------------------------------------------------------------------------------------
+ completed_row_student_change | r_admin     | BLOCKED P0001: Registration identity cannot change: student_id is fixed; drop the registration and regist
+ completed_row_student_change | r_registrar | BLOCKED 42501: permission denied for table registration
+ drop_only                    | r_registrar | ALLOWED (rows=1)
+ insert_completed             | r_admin     | ALLOWED (rows=1)
+ insert_completed             | r_registrar | BLOCKED 42501: permission denied for table registration
+ legit_drop_and_grade         | r_registrar | ALLOWED (rows=1)
+ legit_section_move           | r_admin     | ALLOWED (rows=1)
+ legit_transfer_by_function   | r_registrar | ALLOWED (rows=1)
+ student_change               | r_admin     | BLOCKED P0001: Registration identity cannot change: student_id is fixed; drop the registration and regist
+ student_change               | r_registrar | BLOCKED 42501: permission denied for table registration
+ to_full_section              | r_admin     | BLOCKED P0001: SECTION_FULL: Enrolled 3 of capacity 3
+ to_full_section              | r_registrar | BLOCKED 42501: permission denied for table registration
+ to_timetable_conflict        | r_admin     | BLOCKED P0001: TIMETABLE_CONFLICT: Meeting overlaps another enrolled section of this student
+ to_timetable_conflict        | r_registrar | BLOCKED 42501: permission denied for table registration
+ to_unmet_prereq              | r_admin     | BLOCKED P0001: PREREQ_MISSING: Missing prerequisite CS302
+ to_unmet_prereq              | r_registrar | BLOCKED 42501: permission denied for table registration
+(16 rows)
+

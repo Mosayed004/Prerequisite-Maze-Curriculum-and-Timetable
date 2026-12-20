@@ -1,0 +1,155 @@
+SET
+=== Q1 [assignment query 1] Students blocked from section S by missing prerequisites (S = section 22, CS302 section 1, Fall 2026) ===
+ student_id |   full_name   |      code      |           detail           
+------------+---------------+----------------+----------------------------
+          3 | Omar Said     | PREREQ_MISSING | Missing prerequisite CS201
+          5 | Youssef Kamal | PREREQ_MISSING | Missing prerequisite CS201
+          6 | Salma Fathy   | PREREQ_MISSING | Missing prerequisite CS201
+          7 | Karim Adel    | PREREQ_MISSING | Missing prerequisite CS201
+          8 | Nour Ibrahim  | PREREQ_MISSING | Missing prerequisite CS201
+          9 | Hana Mostafa  | PREREQ_MISSING | Missing prerequisite CS201
+         10 | Tarek Samy    | PREREQ_MISSING | Missing prerequisite CS201
+         14 | Adham Zaki    | PREREQ_MISSING | Missing prerequisite CS201
+(8 rows)
+
+=== Q2 [assignment query 2] Required courses with no current/future section that block graduation for someone ===
+ course_code | students_blocked |                                                           students                                                            
+-------------+------------------+-------------------------------------------------------------------------------------------------------------------------------
+ CS210       |               10 | Mona Ali, Omar Said, Youssef Kamal, Salma Fathy, Karim Adel, Nour Ibrahim, Jana Mahmoud, Seif Eldin, Malak Reda, Hossam Wahba
+(1 row)
+
+=== Q3 [assignment query 3] Room/time double bookings (same room, same term, same day, overlapping) ===
+ building | room_number | academic_year | term_name | day_of_week | section_a | section_b | a_start | a_end | b_start | b_end 
+----------+-------------+---------------+-----------+-------------+-----------+-----------+---------+-------+---------+-------
+(0 rows)
+
+=== Q4 Instructor timetable conflicts ===
+    full_name    | academic_year | term_name | day_of_week | section_a | a_start  |  a_end   | section_b | b_start  |  b_end   
+-----------------+---------------+-----------+-------------+-----------+----------+----------+-----------+----------+----------
+ Dr. Rania Mekky | 2026/2027     | Fall      | Monday      |        17 | 11:00:00 | 12:30:00 |        19 | 10:30:00 | 12:00:00
+(1 row)
+
+=== Q5 Student timetable conflicts (two Enrolled sections overlapping in the same term) ===
+ full_name  | academic_year | term_name | day_of_week | section_a | section_b | a_start  |  a_end   | b_start  |  b_end   
+------------+---------------+-----------+-------------+-----------+-----------+----------+----------+----------+----------
+ Adham Zaki | 2026/2027     | Fall      | Monday      |        17 |        19 | 11:00:00 | 12:30:00 | 10:30:00 | 12:00:00
+(1 row)
+
+=== Q6 Section enrolment and remaining capacity (current and future terms) ===
+ section_id |  section  |       term       | section_status | capacity | enrolled_count | seats_remaining | state 
+------------+-----------+------------------+----------------+----------+----------------+-----------------+-------
+         14 | CS310-1   | 2026/2027 Fall   | Open           |        3 |              3 |               0 | FULL
+         15 | CS330-1   | 2026/2027 Fall   | Open           |       30 |              1 |              29 | open
+         16 | CS331-1   | 2026/2027 Fall   | Open           |       25 |              1 |              24 | open
+         17 | CS320-1   | 2026/2027 Fall   | Open           |       40 |              2 |              38 | open
+         18 | CS401-1   | 2026/2027 Fall   | Open           |       25 |              0 |              25 | open
+         19 | CS410-1   | 2026/2027 Fall   | Open           |       30 |              1 |              29 | open
+         20 | CS202-2   | 2026/2027 Fall   | Open           |       30 |              1 |              29 | open
+         21 | CS301-2   | 2026/2027 Fall   | Open           |       30 |              1 |              29 | open
+         22 | CS302-1   | 2026/2027 Fall   | Open           |        2 |              0 |               2 | open
+         23 | CS320-2   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         24 | CS401-2   | 2026/2027 Spring | Cancelled      |       25 |              0 |              25 | open
+         30 | CS101-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         31 | CS102-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         32 | CS201-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         33 | MATH101-1 | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         34 | MATH102-1 | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         35 | MATH201-1 | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         36 | ENG101-1  | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         37 | STAT201-1 | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         38 | CS202-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         39 | CS301-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+         40 | CS302-1   | 2026/2027 Spring | Planned        |       40 |              0 |              40 | open
+(22 rows)
+
+=== Q7 Curriculum completion: required courses/credits done vs remaining, per active student ===
+ student_id |   full_name   | curriculum | courses_done | courses_required | credits_done | required_credits_remaining 
+------------+---------------+------------+--------------+------------------+--------------+----------------------------
+          1 | Ahmed Hassan  | CS-2019    |            9 |               13 |         27.0 |                       13.0
+          2 | Mona Ali      | CS-2019    |            6 |               13 |         18.0 |                       22.0
+          3 | Omar Said     | CS-2023    |            2 |               13 |          6.0 |                       32.0
+          4 | Laila Nabil   | CS-2023    |            7 |               13 |         21.0 |                       17.0
+          5 | Youssef Kamal | CS-2023    |            2 |               13 |          6.0 |                       32.0
+          6 | Salma Fathy   | CS-2023    |            2 |               13 |          6.0 |                       32.0
+          7 | Karim Adel    | CS-2023    |            2 |               13 |          6.0 |                       32.0
+          8 | Nour Ibrahim  | CS-2023    |            1 |               13 |          3.0 |                       35.0
+          9 | Hana Mostafa  | IS-2021    |            4 |                7 |         12.0 |                        9.0
+         10 | Tarek Samy    | IS-2021    |            1 |                7 |          3.0 |                       18.0
+         13 | Reem Anwar    | CE-2022    |            7 |                7 |         21.0 |                          0
+         14 | Adham Zaki    | CE-2022    |            1 |                7 |          3.0 |                       18.0
+         17 | Jana Mahmoud  | CS-2023    |            3 |               13 |          9.0 |                       29.0
+         18 | Seif Eldin    | CS-2023    |            3 |               13 |          9.0 |                       29.0
+         19 | Malak Reda    | CS-2023    |            3 |               13 |          9.0 |                       29.0
+         20 | Hossam Wahba  | CS-2023    |            3 |               13 |          9.0 |                       29.0
+(16 rows)
+
+=== Q8 Eligibility with reasons for section 15 (CS330) and 22 (CS302), Active students ===
+ student_id |   full_name   | section_id | eligible |                                                                                 reasons                                                                                  
+------------+---------------+------------+----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+          1 | Ahmed Hassan  |         15 | f        | ALREADY_ENROLLED_OR_PASSED (Student is enrolled in, or has already passed, this course (retakes allowed only after F/NP/W))
+          2 | Mona Ali      |         15 | f        | PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+          3 | Omar Said     |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+          4 | Laila Nabil   |         15 | f        | COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+          5 | Youssef Kamal |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+          6 | Salma Fathy   |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+          7 | Karim Adel    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+          8 | Nour Ibrahim  |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+          9 | Hana Mostafa  |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+         10 | Tarek Samy    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+         13 | Reem Anwar    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+         14 | Adham Zaki    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+         17 | Jana Mahmoud  |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+         18 | Seif Eldin    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+         19 | Malak Reda    |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+         20 | Hossam Wahba  |         15 | f        | PREREQ_MISSING (Missing prerequisite CS202); PREREQ_MISSING (Missing prerequisite CS302); COREQ_MISSING (Co-requisite CS331 must be completed or taken in the same term)
+          1 | Ahmed Hassan  |         22 | f        | ALREADY_ENROLLED_OR_PASSED (Student is enrolled in, or has already passed, this course (retakes allowed only after F/NP/W))
+          2 | Mona Ali      |         22 | t        | -
+          3 | Omar Said     |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+          4 | Laila Nabil   |         22 | f        | ALREADY_ENROLLED_OR_PASSED (Student is enrolled in, or has already passed, this course (retakes allowed only after F/NP/W))
+          5 | Youssef Kamal |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+          6 | Salma Fathy   |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+          7 | Karim Adel    |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+          8 | Nour Ibrahim  |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+          9 | Hana Mostafa  |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+         10 | Tarek Samy    |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+         13 | Reem Anwar    |         22 | f        | ALREADY_ENROLLED_OR_PASSED (Student is enrolled in, or has already passed, this course (retakes allowed only after F/NP/W))
+         14 | Adham Zaki    |         22 | f        | PREREQ_MISSING (Missing prerequisite CS201)
+         17 | Jana Mahmoud  |         22 | t        | -
+         18 | Seif Eldin    |         22 | t        | -
+         19 | Malak Reda    |         22 | t        | -
+         20 | Hossam Wahba  |         22 | t        | -
+(32 rows)
+
+=== Q9 Prerequisite violations among current enrolments (FR-11; detective check) ===
+ student_id | full_name  | section_id |             code             |                                       detail                                       
+------------+------------+------------+------------------------------+------------------------------------------------------------------------------------
+          3 | Omar Said  |         20 | PREREQ_MISSING               | Missing prerequisite CS201 (min grade C)
+          3 | Omar Said  |         20 | ALT_PREREQ_GROUP_UNSATISFIED | None of the alternatives satisfied: Discrete Mathematics OR Linear Algebra
+         14 | Adham Zaki |         19 | PREREQ_MISSING               | Missing prerequisite CS202
+         14 | Adham Zaki |         17 | PREREQ_MISSING               | Missing prerequisite CS102
+         14 | Adham Zaki |         17 | ALT_PREREQ_GROUP_UNSATISFIED | None of the alternatives satisfied: Database Systems OR legacy Database Management
+(5 rows)
+
+=== Q10 Elective credit aggregation per student against category minimum ===
+  full_name   |    category_name    | min_credits | credits_earned 
+--------------+---------------------+-------------+----------------
+ Ahmed Hassan | Technical Electives |         3.0 |            6.0
+ Laila Nabil  | Advanced Topics     |         3.0 |            3.0
+(2 rows)
+
+=== Q11 What-if (assignment story): which active students can no longer graduate if course CS302 is cancelled? ===
+ student_id |   full_name   | curriculum 
+------------+---------------+------------
+          2 | Mona Ali      | CS-2019
+          3 | Omar Said     | CS-2023
+          5 | Youssef Kamal | CS-2023
+          6 | Salma Fathy   | CS-2023
+          7 | Karim Adel    | CS-2023
+          8 | Nour Ibrahim  | CS-2023
+         14 | Adham Zaki    | CE-2022
+         17 | Jana Mahmoud  | CS-2023
+         18 | Seif Eldin    | CS-2023
+         19 | Malak Reda    | CS-2023
+         20 | Hossam Wahba  | CS-2023
+(11 rows)
+
